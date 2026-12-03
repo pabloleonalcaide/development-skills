@@ -168,12 +168,14 @@ not closed in B — go back rather than patch it into the plan.
    gets one; the blueprint authorized it — don't ask.
 5. **Deliver** with `/create-pr` **without asking** — the blueprint authorized it (the branch
    already exists): short PR (what/why + tracker link) **plus the explainer** (its URL, or its
-   markdown in a `<details>` block), full detail in the task.
+   markdown in a `<details>` block), **plus the screenshot / video paths and the Mermaid
+   diagram** (`/create-pr` attaches them to the PR body), full detail in the task.
 6. **Closing — report by exception.** The approved blueprint is already shared context: don't
    repeat it. Print only:
    - **PR**: the URL, on one line.
    - **Explainer**: its URL on one line (with "private — share it with the reviewers" if it is),
-     or "embedded in the PR body" plus the screenshot paths to attach by hand.
+     or "embedded in the PR body". If any attachment could not be uploaded, list its path to
+     attach by hand.
    - **Deviations**: what changed with respect to the blueprint — unplanned work that got in,
      decisions taken along the way and why.
    - **Risks and findings** discovered during implementation (including the out-of-scope work
