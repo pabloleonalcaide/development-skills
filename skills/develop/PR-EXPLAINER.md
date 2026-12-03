@@ -27,7 +27,8 @@ Nothing from agent memory or personal notes: what isn't in those sources doesn't
 3. **Decisions** — the ⚑ decisions with their reasoning, and the **alternatives discarded** and
    why. Omit the section if the blueprint had no real trade-off.
 4. **Before / after** — only when there is something to see: screenshots when visual impact was
-   declared, a small diagram when a flow, state machine or data shape changes. Otherwise omit.
+   declared, a small diagram when a flow, state machine or data shape changes. Write the diagram
+   in Mermaid, so `/create-pr` can reuse it in the PR body. Otherwise omit.
 5. **How to verify** — steps a reviewer can follow, and which behaviors the tests cover (the
    seams). If part of the gate was skipped, say so here too.
 6. **Deviations and risks** — same content as the closing's Deviations / Risks. Empty → omit.
@@ -50,7 +51,7 @@ screenshot that doesn't exist.
   the reviewers.
 - **Otherwise (default)**: render sections 1–6 as markdown and pass them to `/create-pr`, which
   appends them to the PR body inside `<details><summary>Full explanation</summary>…</details>`.
-  `gh`/`glab` can't upload images: list the screenshot paths in the closing so the user can drag
-  them into the PR.
 
-Either way, the closing says which path ran.
+Either way, pass the screenshot / video paths and the Mermaid diagram to `/create-pr`: it attaches
+them to the PR body (`gh --attach`), or lists the paths for the user to drag in when the CLI can't
+upload (older `gh`, `glab`). The closing says which path ran.
