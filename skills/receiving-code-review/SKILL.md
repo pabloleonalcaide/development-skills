@@ -5,6 +5,9 @@ description: Use when receiving code review feedback, before implementing sugges
 
 # Code Review Reception
 
+> **Local overlay:** if `~/.claude/skill-overlays/receiving-code-review.md` exists, read it before
+> starting. It holds your local conventions and wins over this file where they conflict.
+
 ## Overview
 
 Code review requires technical evaluation, not emotional performance.
@@ -72,7 +75,7 @@ BEFORE implementing:
   3. Check: Reason for current implementation?
   4. Check: Works on all platforms/versions?
   5. Check: Does reviewer understand full context?
-  6. Check: Consistent with the repo's documented conventions (`.context/`)?
+  6. Check: Consistent with the repo's documented conventions (`.ai-context/`)?
      Conventions outrank reviewer taste, unless the review is deliberately changing them.
 
 IF suggestion seems wrong:
@@ -219,7 +222,7 @@ When asked to address the review comments on a PR ("atiende los comentarios de l
    Check `git branch --show-current` before editing.
 4. **Fix** each (a), one at a time. If the comment is about behavior, write the failing test
    first (RED), then the fix. Reuse the patterns and helpers the repo already has — search for
-   similar code before writing new code, and follow the repo's `.context/` conventions.
+   similar code before writing new code, and follow the repo's `.ai-context/` conventions.
 5. **Gate:** run the repo's CI commands for what you touched (discover them; rebuild internal deps if the branch was just checked out). Do not push on red.
 6. **Commit and push** (never silence `git commit` output; check that the commit exists).
 7. **Reply in each thread** (see GitHub Thread Replies): for a fix, the commit SHA and one line

@@ -10,7 +10,7 @@ Ship the finished work as a pull request. The branch already exists (created in 
 ## Steps
 
 1. **Confirm the branch and diff.** `git status` + `git diff <base>...HEAD`. Never open a PR from the main branch.
-2. **Commit** any pending work in atomic commits with clear messages (follow `.context/styling.md` if present). Never silence `git commit` output: a failing pre-commit hook aborts the commit and its error is the only signal. After each commit, check the exit code and that `git log -1 --oneline` shows it; if a hook reformatted files, re-stage and commit again before pushing.
+2. **Commit** any pending work in atomic commits with clear messages (follow `.ai-context/styling.md` if present). Never silence `git commit` output: a failing pre-commit hook aborts the commit and its error is the only signal. After each commit, check the exit code and that `git log -1 --oneline` shows it; if a hook reformatted files, re-stage and commit again before pushing.
 3. **Push** the branch: `git push -u origin HEAD`.
 4. **Prepare visual support** (see [Visual support](#visual-support)): screenshots or video when
    the diff changes what is rendered, a Mermaid diagram when it changes a flow. Most backend-only
@@ -23,7 +23,7 @@ Ship the finished work as a pull request. The branch already exists (created in 
    - **Explainer** (when the caller, e.g. `/develop`, passes one): a URL goes on its own line under
      the what/why ("Full explanation: <URL>"); a markdown explainer is appended at the end of the
      body as-is (already wrapped in `<details>`). Without one, nothing changes.
-   - **Reviewers / labels / CI**: apply whatever your repo documents in `.context/`. This skill hardcodes none.
+   - **Reviewers / labels / CI**: apply whatever your repo documents in `.ai-context/`. This skill hardcodes none.
    - **Body as a file**: write the body to a file outside the repo tree (scratchpad / temp dir)
      with the media copied next to it, and pass `--body-file` plus one `--attach '<file>#<alt>'`
      per image or video. `gh` (≥ 2.106) uploads each file and rewrites the matching
@@ -76,5 +76,5 @@ of that review round.
 
 ## Notes
 
-- This is the **generic** delivery skill. Anything repo-specific — required reviewers, CI gates, a PR template, protected-branch rules, a branch-naming convention — belongs in your repo's `.context/`, not here.
+- This is the **generic** delivery skill. Anything repo-specific — required reviewers, CI gates, a PR template, protected-branch rules, a branch-naming convention — belongs in your repo's `.ai-context/`, not here.
 - **Non-analysis branches only.** An `analysis` task produces a report, not a PR.

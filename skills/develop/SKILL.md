@@ -9,15 +9,15 @@ A thin **router** that gives every piece of work the same backbone — *align be
 
 ## Governing principle (read first)
 
-**This skill owns the PROCESS. Each repo owns its CONVENTIONS in `.context/`.**
+**This skill owns the PROCESS. Each repo owns its CONVENTIONS in `.ai-context/`.**
 Never hardcode repo-specific rules (test patterns, CI commands, architecture) here.
-At every step that needs conventions, **read the repo's `.context/`** (`testing.md`,
+At every step that needs conventions, **read the repo's `.ai-context/`** (`testing.md`,
 `architecture*.md`, `good_practices.md`, `styling.md`, and `CLAUDE.md`/`AGENTS.md`). If a needed
 convention file is missing, **say so and ask** — never invent it.
 
 > This framework is **opinionated**: it assumes **DDD + hexagonal architecture + strict TDD**.
 > See [PHILOSOPHY.md](../../PHILOSOPHY.md). Framework- and project-specific detail (naming,
-> layering, DI wiring) lives in the repo's `.context/architecture.md`, not here.
+> layering, DI wiring) lives in the repo's `.ai-context/architecture.md`, not here.
 
 ## Step 0 — Detect the branch (infer + confirm)
 
@@ -71,13 +71,13 @@ skills — not the user-only wrappers:**
 - **Does this work touch the domain?** — i.e. does it *introduce or redefine a business noun*
   (order, customer, invoice, subscription…)? → confirm ("This touches the domain, I'll grill
   with domain modeling to sharpen the glossary, ok?"), then run **`/grilling` + `/domain-modeling`**
-  so the glossary in `.context/glossary.md` gets fed in-flight.
+  so the glossary in `.ai-context/glossary.md` gets fed in-flight.
 - **Purely technical / mechanical** (internal endpoint, cache, wiring, no new concept named)?
   → confirm, then run **`/grilling`** alone (no docs).
 
 Use the model-invocable cores (`/grilling`, `/domain-modeling`), not `grill-me`/`grill-with-docs`
 — those are user-only entry points (`disable-model-invocation`) and are invisible to the router.
-`.context/glossary.md` is kept alive **only** through this step — the alignment grilling is the
+`.ai-context/glossary.md` is kept alive **only** through this step — the alignment grilling is the
 sole mechanism that maintains it. For risky decisions (state machines, data models), suggest a
 throwaway scratchpad prototype first (`/prototype`, if installed). **Grilling: confirm in one line → on your "yes", run.**
 
@@ -113,7 +113,7 @@ not closed in B — go back rather than patch it into the plan.
 
 ### D · Registration — after approval only
 
-1. **Read the registration convention**: the repo's `.context/work-registration.md` if it has one
+1. **Read the registration convention**: the repo's `.ai-context/work-registration.md` if it has one
    (tracker, list/labels, task prefix, branch naming); otherwise the issue tracker in
    `docs/agents/issue-tracker.md` (GitHub by default — run `/setup` once per repo if it isn't
    configured). Never invent a list, prefix or naming scheme — ask once if neither exists.
@@ -135,7 +135,7 @@ not closed in B — go back rather than patch it into the plan.
    and launch **two fresh subagents in parallel** (`general-purpose`, never a fork), each
    prompt starting with [REVIEWER.md](REVIEWER.md) **pasted in**, then its own input and a
    capped report (~400 words):
-   - *Standards* — input: the diff + the repo's `.context/` + [SMELL-BASELINE.md](SMELL-BASELINE.md)
+   - *Standards* — input: the diff + the repo's `.ai-context/` + [SMELL-BASELINE.md](SMELL-BASELINE.md)
      **pasted into the prompt**, not linked (a smell named without its definition finds different
      things on each run). Real tests through the named seams? Value objects over primitives?
      Ports/adapters respected? Defensive smells? Documented repo conventions **outrank** the
@@ -155,7 +155,7 @@ not closed in B — go back rather than patch it into the plan.
      (e.g. raw literals in tests) per conventions.
 
    Fix what review finds **before** the gate.
-3. **Verification gate** — **discover** the repo's CI commands (package.json / CI / `.context`),
+3. **Verification gate** — **discover** the repo's CI commands (package.json / CI / `.ai-context`),
    don't hardcode. Run in order, stop at first failure. Ask once if undiscoverable.
    **Preflight** (only on a fresh worktree or after switching branch): rebuild the workspace's
    internal dependencies (stale builds from another branch fail the gate falsely), check the
@@ -201,7 +201,7 @@ D–E run autonomously **except** when a trigger fires:
 3. **Genuine design gap** → stop & ask. This includes **behavior that reaches no seam named in
    the blueprint**: a missing seam is a design finding, not permission to test internals.
 4. **Data impact** — the diff changes the shape of persisted data (which paths count — schemas,
-   models, migrations — is the repo's `.context/` call; decide from the diff paths, not from
+   models, migrations — is the repo's `.ai-context/` call; decide from the diff paths, not from
    memory) → draft a notice for the downstream data consumers the repo documents: collections or
    tables and fields as they appear in storage, what is added / renamed / retyped / deleted, and
    **whether existing records are backfilled or left as-is**. You approve the draft before it goes
@@ -273,7 +273,7 @@ your explicit "yes" it runs the full skill (never a diluted inline version, neve
 ## Where things live (two homes)
 
 - **Process** → this skills framework. One source of truth for *how we work*.
-- **Conventions** → `<repo>/.context/` (per repo). What's specific to each repo.
+- **Conventions** → `<repo>/.ai-context/` (per repo). What's specific to each repo.
 - **Ephemeral** (blueprint, analysis report) → scratchpad, linked from the tracker. Never
   scattered `.md` in the repo tree.
 - **For the reviewer** (PR explainer) → a page published by the harness and linked from the PR,

@@ -5,6 +5,9 @@ description: Threat-model a change and harden it before it ships — trust bound
 
 # Security hardening
 
+> **Local overlay:** if `~/.claude/skill-overlays/security-hardening.md` exists, read it before
+> starting. It holds your local conventions and wins over this file where they conflict.
+
 Security is a design property, not a review step: decide where trust ends **before** writing the
 code that crosses that line. This skill runs at design time (phase B/C of `develop`) and leaves a
 checklist that the hardening reviewers verify against the diff.

@@ -2,12 +2,12 @@
 
 New code: endpoint, use case, domain behavior. Execution core = **TDD loop, RED-first. Non-skippable.**
 
-Delegate the loop to `/tdd`. Before coding, read the repo's `.context/`:
+Delegate the loop to `/tdd`. Before coding, read the repo's `.ai-context/`:
 `architecture*.md` (which layering/pattern), `testing.md` (which test level + conventions),
 `good_practices.md` (the matching checklist), `styling.md` (naming, commits).
 
 > The concrete naming and wiring of your architecture (use-case entry points, DI registration,
-> layer boundaries) is **project-specific** and lives in `.context/architecture.md` — this file
+> layer boundaries) is **project-specific** and lives in `.ai-context/architecture.md` — this file
 > only holds the generic hexagonal shape.
 
 ## Pick the sub-type, then the RED entry point
@@ -27,7 +27,7 @@ internals — that's a design gap (Checkpoint 3).
 1. Write the failing test at the right level, through a named seam. Run it — confirm RED for the right reason.
 2. Minimal code to green. No more than the test demands.
 3. Refactor with tests green. Apply architecture rules (layer deps, value objects over
-   primitives, ports/adapters, DI registration) per `.context/architecture.md`.
+   primitives, ports/adapters, DI registration) per `.ai-context/architecture.md`.
 4. Repeat per behavior. One behavior = one test = (ideally) one atomic commit.
 
 ## Notes
@@ -40,6 +40,6 @@ internals — that's a design gap (Checkpoint 3).
   "show me the RED and wait" rule in a repo's local agent instructions.
 - Plan approval does **not** exempt TDD. No "build now, test later".
 - Spikes belong in the scratchpad prototype (phase B), never as untested production code here.
-- Register DI (repository / use case / handler) and wiring per `.context/architecture.md` — easy
+- Register DI (repository / use case / handler) and wiring per `.ai-context/architecture.md` — easy
   to forget, breaks at runtime.
 - Then return to phase E: hardening (two axes in parallel) → gate → `/create-pr`.

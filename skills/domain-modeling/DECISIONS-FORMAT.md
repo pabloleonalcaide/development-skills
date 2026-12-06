@@ -1,8 +1,8 @@
 # Decision Record Format
 
-Decisions live in `.context/decisions/` with sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+Decisions live in `.ai-context/decisions/` with sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
-Create the `.context/decisions/` directory lazily — only when the first decision worth recording appears.
+Create the `.ai-context/decisions/` directory lazily — only when the first decision worth recording appears.
 
 ## Template
 
@@ -24,7 +24,7 @@ Only include these when they add genuine value. Most records won't need them.
 
 ## Numbering
 
-Scan `.context/decisions/` for the highest existing number and increment by one.
+Scan `.ai-context/decisions/` for the highest existing number and increment by one.
 
 ## When to record a decision
 

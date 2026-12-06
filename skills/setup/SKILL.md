@@ -10,7 +10,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 
 - **Issue tracker** — where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels** — the strings used for the five canonical triage roles
-- **Domain docs** — where the glossary and decision records live under `.context/`, and the consumer rules for reading them
+- **Domain docs** — where the glossary and decision records live under `.ai-context/`, and the consumer rules for reading them
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -22,8 +22,8 @@ Look at the current repo to understand its starting state. Read whatever exists;
 
 - `git remote -v` and `.git/config` — is this a GitHub repo? Which one?
 - `AGENTS.md` and `CLAUDE.md` at the repo root — does either exist? Is there already an `## Agent skills` section in either?
-- `.context/glossary.md` at the repo root (or per-app `.context/glossary.md` in a monorepo)
-- `.context/decisions/` and any per-app `.context/decisions/` directories
+- `.ai-context/glossary.md` at the repo root (or per-app `.ai-context/glossary.md` in a monorepo)
+- `.ai-context/decisions/` and any per-app `.ai-context/decisions/` directories
 - `docs/agents/` — does this skill's prior output already exist?
 - `.scratch/` — sign that a local-markdown issue tracker convention is already in use
 
@@ -60,12 +60,12 @@ Default: each role's string equals its name. Ask the user if they want to overri
 
 **Section C — Domain docs.**
 
-> Explainer: Some skills (`domain-modeling`, `diagnose`, `tdd`) read `.context/glossary.md` to learn the project's domain language, and `.context/decisions/` for past architectural decisions. They need to know whether the repo has one global context or multiple (e.g. a monorepo with separate frontend/backend contexts) so they look in the right place.
+> Explainer: Some skills (`domain-modeling`, `diagnose`, `tdd`) read `.ai-context/glossary.md` to learn the project's domain language, and `.ai-context/decisions/` for past architectural decisions. They need to know whether the repo has one global context or multiple (e.g. a monorepo with separate frontend/backend contexts) so they look in the right place.
 
 Confirm the layout:
 
-- **Single-context** — one `.context/` (glossary + decisions) at the repo root. Most repos are this.
-- **Multi-context** — a per-context `.context/` under each app/package (typically a monorepo), optionally a root-level `.context/decisions/` for system-wide decisions.
+- **Single-context** — one `.ai-context/` (glossary + decisions) at the repo root. Most repos are this.
+- **Multi-context** — a per-context `.ai-context/` under each app/package (typically a monorepo), optionally a root-level `.ai-context/decisions/` for system-wide decisions.
 
 ### 3. Confirm and edit
 

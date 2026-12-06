@@ -16,7 +16,7 @@ nothing else; the other axis is someone else's job.
   `git log`, `grep`, `cat`).
 - **Evidence or nothing.** Every finding cites `file:line` and quotes the offending code
   verbatim. If you cannot point at it in the code, drop it.
-- **Conventions first.** The repo's documented conventions (`.context/`) outrank heuristic
+- **Conventions first.** The repo's documented conventions (`.ai-context/`) outrank heuristic
   smells. When they conflict, the convention wins and the smell is not a finding.
 - **The diff, not the codebase.** Report only what the diff introduces or changes. Pre-existing
   debt is out of scope unless the diff makes it worse.

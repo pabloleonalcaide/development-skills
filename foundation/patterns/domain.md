@@ -1,7 +1,7 @@
 # Patterns · Domain
 
 Opinionated building blocks for the domain layer. Strong defaults — adopt what fits. The exact
-base-class and decorator names are your repo's convention (`.context/architecture.md`); the shapes
+base-class and decorator names are your repo's convention (`.ai-context/architecture.md`); the shapes
 below are the point.
 
 ## Value Objects

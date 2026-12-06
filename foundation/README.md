@@ -6,10 +6,10 @@ you copy into a repo and **extend**.
 
 ## How to use it
 
-Copy the contents of `foundation/` into your repo's `.context/`:
+Copy the contents of `foundation/` into your repo's `.ai-context/`:
 
 ```bash
-cp -R foundation/ <your-repo>/.context/
+cp -R foundation/ <your-repo>/.ai-context/
 ```
 
 Then **fill the repo-specific slots** the skills also need but that can't be generic:
@@ -17,14 +17,14 @@ Then **fill the repo-specific slots** the skills also need but that can't be gen
 - your concrete naming, layering and DI wiring (extend `architecture.md` and `patterns/`)
 - your branch-naming and PR rules (in `styling.md`)
 
-The skills read `.context/`; they hardcode nothing. Empty slots degrade gracefully — a skill will
+The skills read `.ai-context/`; they hardcode nothing. Empty slots degrade gracefully — a skill will
 say what's missing and ask rather than invent.
 
 ## Two levels
 
 - **Core** (the files at the root: `architecture.md`, `good_practices.md`, `testing.md`,
   `styling.md`) — the **non-negotiable doctrine**. Universal to any DDD/hexagonal/TDD codebase.
-  These are the files the skills read directly (`develop` reads `.context/testing.md`, etc.).
+  These are the files the skills read directly (`develop` reads `.ai-context/testing.md`, etc.).
 - **Catalogue** (`patterns/`) — **opinionated conventions**: one concrete way to solve a recurring
   problem. Strong defaults, taken à la carte. "This is how we do it," not "this is the only way."
   Grow this folder over time; it's meant to be extended.

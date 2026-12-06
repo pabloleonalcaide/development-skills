@@ -5,6 +5,9 @@ description: Break a plan, spec, or PRD into independently-grabbable tickets on 
 
 # To Tickets
 
+> **Local overlay:** if `~/.claude/skill-overlays/to-tickets.md` exists, read it before
+> starting. It holds your local conventions and wins over this file where they conflict.
+
 Break a plan into independently-grabbable tickets using vertical slices (tracer bullets). A "ticket" is one issue on the project issue tracker (a GitHub issue, a local markdown file, etc.).
 
 The issue tracker and triage label vocabulary should have been provided to you — run `/setup` if not.
@@ -17,7 +20,7 @@ Work from whatever is already in the conversation context. If the user passes an
 
 ### 2. Explore the codebase (optional)
 
-If you have not already explored the codebase, do so to understand the current state of the code. Issue titles and descriptions should use the project's domain glossary vocabulary, and respect decision records in `.context/decisions/` for the area you're touching.
+If you have not already explored the codebase, do so to understand the current state of the code. Issue titles and descriptions should use the project's domain glossary vocabulary, and respect decision records in `.ai-context/decisions/` for the area you're touching.
 
 ### 3. Draft vertical slices
 

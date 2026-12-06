@@ -49,7 +49,7 @@ flowchart TD
 |-------|------|
 | `develop` | the router — owns the process, delegates the middle |
 | `grilling` | the alignment interview (model-invocable core) |
-| `domain-modeling` | glossary + decisions into `.context/` (model-invocable core) |
+| `domain-modeling` | glossary + decisions into `.ai-context/` (model-invocable core) |
 | `grill-me` / `grill-with-docs` | user-only entry points that run the cores |
 | `to-spec` | turn context into a spec, publish to the tracker |
 | `to-tickets` | break a plan into independently-grabbable tracer-bullet tickets |
@@ -67,6 +67,8 @@ flowchart TD
 | `write-a-skill` | author skills with the house anatomy (rationalizations, red flags, verification) |
 | `disk-cleanup` | reclaim disk safely: stale worktrees (squash-merge aware), Docker test leftovers, regenerable caches |
 | `clean-worktrees` | remove only clean, merged worktrees and their branches (narrower wrapper over `disk-cleanup`'s script) |
+| `session-retro` | turn recent session transcripts into evidence-backed rule proposals and learning points, saved as a pending note |
+| `retro` | debate a pending retro with the user one item at a time; apply only the approved diffs |
 
 **Cores vs wrappers:** `grilling` and `domain-modeling` are model-invocable — `develop` and the model call them directly. `grill-me` / `grill-with-docs` are user-only entry points (`disable-model-invocation`); you invoke them with `/grill-me`, the model doesn't.
 
@@ -80,9 +82,13 @@ Or copy `skills/*` into your Claude Code skills directory. Then run `/setup` onc
 
 ## Conventions live in your repo, not here
 
-Everything project-specific — test commands, architecture naming, CI, PR rules, the domain glossary, how work gets registered (`work-registration.md`: tracker, prefixes, branch naming) and who consumes your persisted data — lives in your repo's `.context/`. The skills **read** it; they hardcode nothing.
+Everything project-specific — test commands, architecture naming, CI, PR rules, the domain glossary, how work gets registered (`work-registration.md`: tracker, prefixes, branch naming) and who consumes your persisted data — lives in your repo's `.ai-context/`. The skills **read** it; they hardcode nothing.
 
-Start from [`foundation/`](./foundation/) — a **loaded, opinionated baseline** of DDD/hexagonal/TDD doctrine (core) plus a catalogue of patterns. Copy it into a repo as `.context/` and **extend** it; it is a base to grow, not empty templates. See [`foundation/README.md`](./foundation/README.md).
+Start from [`foundation/`](./foundation/) — a **loaded, opinionated baseline** of DDD/hexagonal/TDD doctrine (core) plus a catalogue of patterns. Copy it into a repo as `.ai-context/` and **extend** it; it is a base to grow, not empty templates. See [`foundation/README.md`](./foundation/README.md).
+
+## Local overlays — personal conventions without forking a skill
+
+Some conventions are yours rather than a repo's: the tracker you file tickets in, where your notes live, the language you write in, team rules you don't want in the shared repo. Keep the skills symlinked from here and put those rules in `~/.claude/skill-overlays/<skill>.md`. Skills that support it (`api-design`, `deprecation`, `observability`, `security-hardening`, `to-tickets`, `receiving-code-review`, `session-retro`, `retro`) read that file before starting, and it wins where it conflicts with the skill. An overlay is plain markdown, isn't versioned here, and holds only the differences.
 
 ## Credit
 
