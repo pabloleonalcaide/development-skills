@@ -16,4 +16,6 @@ Behavior-preserving change. Execution core = **existing tests are the contract.*
 
 - A refactor that changes a test's *expectations* is not behavior-preserving — re-examine.
 - Keep it strictly in scope: never "improve" unrelated code along the way.
+- Mechanical renames: the PR stays a pure mechanical diff — bugs or improvements spotted go in a
+  separate note, never folded in. Search callers across every source extension in play.
 - Then return to phase E: hardening → gate → `/create-pr`.

@@ -5,6 +5,10 @@ description: Orchestrates any non-trivial development or analysis task end-to-en
 
 # develop
 
+> **Local overlay:** if `~/.claude/skill-overlays/develop.md` exists, read it before
+> starting. It holds your local conventions, applies to every file of this skill (blueprint,
+> branches, explainer, reviewer) and wins over them where they conflict.
+
 A thin **router** that gives every piece of work the same backbone — *align before coding* — while delegating the middle to the right specialized skill.
 
 ## Governing principle (read first)
@@ -28,7 +32,7 @@ before proceeding ("I'll treat this as a *bugfix*, ok?").
 |--------|------|----------------|-----------|
 | **feature** | new code / endpoint / use case | TDD loop (`tdd`) — RED first | tests + build + visual (if UI) → PR |
 | **bugfix** | something broken / regression | `diagnose` → RED regression test | regression test green → PR |
-| **refactor** | behavior-preserving change | existing tests as the contract | tests still green → PR |
+| **refactor** | behavior-preserving change, incl. mechanical renames | existing tests as the contract | tests still green → PR |
 | **deprecation** | remove / rename / migrate away from code, fields, endpoints, flags | `deprecation` (consumer search, expand/contract) | consumers proven at 0, or the expand/contract step declared → PR |
 | **analysis** | audit / investigation, no code | discovery + adversarial verification | verified findings report → **no PR** |
 
@@ -90,7 +94,10 @@ yet: they carry their reasoning into the blueprint and the tracker task, and `/d
 
 ### C · Blueprint — the single human approval gate
 
-Produce the plan via plan mode ([BLUEPRINT.md](BLUEPRINT.md)): context, decisions (hard ones
+Produce the plan via plan mode ([BLUEPRINT.md](BLUEPRINT.md)). **Its first three lines are the
+`kind:` front-matter** with the primary branch from Step 0 (`---` / `kind: bugfix` / `---`), in
+English and never translated — tooling (e.g. a hook that logs the task type) reads it. Then:
+context, decisions (hard ones
 flagged, with their reasoning), numbered steps, file table, **seams under test**, compatibility,
 verification. **Declare the impacts here** (yes/no each) so the later checkpoints and skills are
 predictable: **visual, data, security, API contract, observability**. Each *yes* among the

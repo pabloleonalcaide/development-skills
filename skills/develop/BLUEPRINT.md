@@ -1,7 +1,18 @@
+---
+kind: feature
+---
 # Blueprint — <desc>
 
 > Single human approval gate. Produced in plan mode (phase C). Lives in the scratchpad, linked
 > from the tracker task — not in the repo tree.
+
+> **The front-matter is machine-read** (tooling such as a `Stop` hook can log it as the task
+> type). It must be the file's **first three lines**, exactly `---` / `kind: <value>` / `---`, with
+> `<value>` one of `feature | bugfix | refactor | deprecation | analysis` — the **primary** branch
+> confirmed in Step 0. Key and value stay in English and are **never translated or dropped**,
+> whatever language the rest of the blueprint is written in. Section headings below may be
+> translated; this block may not. If the blueprint is renamed at registration, the front-matter
+> stays intact as its first lines.
 
 ## Context
 What and why, in one short paragraph. Link the tracker task / source.

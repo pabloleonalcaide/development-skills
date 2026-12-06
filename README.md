@@ -88,7 +88,7 @@ Start from [`foundation/`](./foundation/) — a **loaded, opinionated baseline**
 
 ## Local overlays — personal conventions without forking a skill
 
-Some conventions are yours rather than a repo's: the tracker you file tickets in, where your notes live, the language you write in, team rules you don't want in the shared repo. Keep the skills symlinked from here and put those rules in `~/.claude/skill-overlays/<skill>.md`. Skills that support it (`api-design`, `deprecation`, `observability`, `security-hardening`, `to-tickets`, `receiving-code-review`, `session-retro`, `retro`) read that file before starting, and it wins where it conflicts with the skill. An overlay is plain markdown, isn't versioned here, and holds only the differences.
+Some conventions are yours rather than a repo's: the tracker you file tickets in, where your notes live, the language you write in, team rules you don't want in the shared repo. Keep the skills symlinked from here and put those rules in `~/.claude/skill-overlays/<skill>.md`. Skills that support it (`develop`, `create-pr`, `api-design`, `deprecation`, `observability`, `security-hardening`, `to-tickets`, `receiving-code-review`, `session-retro`, `retro`) read that file before starting, and it wins where it conflicts with the skill. An overlay is plain markdown, isn't versioned here, and holds only the differences.
 
 ## Credit
 

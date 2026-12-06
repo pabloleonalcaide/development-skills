@@ -5,20 +5,38 @@ description: Commit the current branch, push it, and open a pull request. Use at
 
 # create-pr
 
+> **Local overlay:** if `~/.claude/skill-overlays/create-pr.md` exists, read it before
+> starting. It holds your local conventions and wins over this file where they conflict.
+
 Ship the finished work as a pull request. The branch already exists (created in `develop` phase D). Keep the PR small and readable; the full detail lives in the tracker task.
 
 ## Steps
 
 1. **Confirm the branch and diff.** `git status` + `git diff <base>...HEAD`. Never open a PR from the main branch.
-2. **Commit** any pending work in atomic commits with clear messages (follow `.ai-context/styling.md` if present). Never silence `git commit` output: a failing pre-commit hook aborts the commit and its error is the only signal. After each commit, check the exit code and that `git log -1 --oneline` shows it; if a hook reformatted files, re-stage and commit again before pushing.
-3. **Push** the branch: `git push -u origin HEAD`.
-4. **Prepare visual support** (see [Visual support](#visual-support)): screenshots or video when
+2. **Update the repo's `.ai-context/`** when the diff is architecturally significant for an
+   affected app or package — a new feature or behavioural branch in the domain, dead code removed
+   (services, use cases, handlers, jobs), a new cross-cutting concept (shared abstraction, pattern,
+   domain error), or a refactor that changes how a bounded context works. Edit only what changed.
+   Context files loaded into every session describe the **current state**: never append a dated
+   history to them (a `CHANGELOG.md` in `.ai-context/`, if there is one, takes the dated entry).
+   Commit it before the main commit (`docs: update .ai-context after …`). No `.ai-context/`, or
+   purely internal changes (test tweaks, minor fixes, config) → skip silently.
+3. **Commit** any pending work in atomic commits with clear messages (follow `.ai-context/styling.md` if present):
+   - Stage specific files — never `git add -A` blindly (secrets, `.env`, binaries).
+   - **Check what was staged** before committing: `git status --short` and
+     `git diff --cached --stat`. `git add` can silently stage nothing (wrong path, ignored file)
+     or capture only a rename without its edits; fix the staging before committing.
+   - Never silence `git commit` output: a failing pre-commit hook aborts the commit and its error is the only signal. After each commit, check the exit code and that `git log -1 --oneline` shows it; if a hook reformatted files, re-stage and commit again before pushing.
+   - Never `git stash`, `git reset --hard` or force-push to recover state without asking: show
+     `git status` and wait for the user.
+4. **Push** the branch: `git push -u origin HEAD`. Don't push if the commit step failed.
+5. **Prepare visual support** (see [Visual support](#visual-support)): screenshots or video when
    the diff changes what is rendered, a Mermaid diagram when it changes a flow. Most backend-only
    PRs need none.
-5. **Open the PR** with the tracker's CLI — `gh pr create` for GitHub, `glab mr create` for GitLab (see `docs/agents/issue-tracker.md`):
+6. **Open the PR** with the tracker's CLI — `gh pr create` for GitHub, `glab mr create` for GitLab (see `docs/agents/issue-tracker.md`):
    - **Title**: what the change does, imperative mood.
    - **Body**: what / why + a link to the tracker task. Keep it short — detail lives in the task. If that task has subtasks, link the subtask this change implements, never the parent; ask if it's ambiguous.
-   - **Before / after** and **Flow** sections, only when step 4 produced something — dropped
+   - **Before / after** and **Flow** sections, only when step 5 produced something — dropped
      entirely otherwise, never "N/A".
    - **Explainer** (when the caller, e.g. `/develop`, passes one): a URL goes on its own line under
      the what/why ("Full explanation: <URL>"); a markdown explainer is appended at the end of the
@@ -32,8 +50,10 @@ Ship the finished work as a pull request. The branch already exists (created in 
      missing files with `gh pr edit <number> --attach …`. Without `--attach` (older `gh`, or
      `glab`), open the PR without media and list the file paths in the report so the user can
      drag them in.
-6. **Report** the PR URL.
-7. **Remove the worktree the PR came from.** If the PR was opened from a linked worktree (not
+7. **Report** the PR URL, plus only what the user could not already know: unplanned changes,
+   decisions taken while writing the PR, or a verification step that failed or was skipped. Don't
+   restate branch, ticket, changed files or a green checklist.
+8. **Remove the worktree the PR came from.** If the PR was opened from a linked worktree (not
    the main one), the branch now lives on origin; bring it back later if more work is needed.
    Leave the worktree and remove it in one command, so the shell never sits in a deleted directory:
    ```bash
@@ -42,6 +62,9 @@ Ship the finished work as a pull request. The branch already exists (created in 
    ```
    It refuses, changing nothing, if there are uncommitted changes or the branch tip is not on
    origin — then report why and keep it. Large `node_modules` make this slow: run it in the background.
+   If the session entered the worktree with the `EnterWorktree` tool, leave it first with
+   `ExitWorktree` `action: "keep"`; never `action: "remove"`, which on large worktrees can't verify
+   state and can leave a half-deleted directory. Add one line to the report: removed, or kept and why.
 
 ## Visual support
 
