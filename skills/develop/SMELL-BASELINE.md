@@ -2,7 +2,7 @@
 
 > Input for the *Standards* axis of the hardening (phase E2). **Paste this file into the
 > reviewer's prompt verbatim** — a smell named without its definition finds different things on
-> each run. The repo's documented conventions (`.context/`) **outrank** anything here.
+> each run. The repo's documented conventions (`.ai-context/`) **outrank** anything here.
 >
 > Report only smells present **in the diff**, each with `file:line`, the smell, and the fix.
 

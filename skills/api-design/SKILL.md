@@ -5,6 +5,9 @@ description: Design stable public interfaces — HTTP endpoints, event payloads,
 
 # API design
 
+> **Local overlay:** if `~/.claude/skill-overlays/api-design.md` exists, read it before
+> starting. It holds your local conventions and wins over this file where they conflict.
+
 Every observable behavior of an interface becomes a contract once someone depends on it
 (**Hyrum's Law**). Design the contract first, change it by adding, and make every operation that
 can be retried safe to retry.

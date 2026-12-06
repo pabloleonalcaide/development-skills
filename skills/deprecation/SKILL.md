@@ -5,6 +5,9 @@ description: Retire code, endpoints, fields, flags and dependencies safely, and 
 
 # Deprecation and migration
 
+> **Local overlay:** if `~/.claude/skill-overlays/deprecation.md` exists, read it before
+> starting. It holds your local conventions and wins over this file where they conflict.
+
 Code is a liability: every line has a maintenance cost and an attack surface. Removing it is an
 achievement — but only once you've **proven** nothing depends on it.
 

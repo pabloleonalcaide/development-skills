@@ -10,7 +10,7 @@ Behavior-preserving change. Execution core = **existing tests are the contract.*
 2. Refactor in small steps, re-running tests after each. They must stay green throughout.
 3. **No new behavior, no new tests** for new behavior — if you're adding behavior, it's not a
    refactor anymore (scope signal → Checkpoints, split it out).
-4. Apply architecture/style rules from `.context/` (layer deps, naming, linter/formatter).
+4. Apply architecture/style rules from `.ai-context/` (layer deps, naming, linter/formatter).
 
 ## Notes
 

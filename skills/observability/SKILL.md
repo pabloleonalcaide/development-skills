@@ -5,6 +5,9 @@ description: Instrument code so production behavior is visible and diagnosable â
 
 # Observability
 
+> **Local overlay:** if `~/.claude/skill-overlays/observability.md` exists, read it before
+> starting. It holds your local conventions and wins over this file where they conflict.
+
 Instrument for the questions the on-call will ask, not for the code you wrote. **Metrics tell you
 *that* something is wrong, traces tell you *where*, logs tell you *why*.**
 

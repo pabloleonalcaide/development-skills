@@ -1,6 +1,6 @@
 # glossary.md Format
 
-Lives at `.context/glossary.md`. It is the canonical vocabulary of this repo's domain — a glossary and nothing else.
+Lives at `.ai-context/glossary.md`. It is the canonical vocabulary of this repo's domain — a glossary and nothing else.
 
 ## Structure
 

@@ -5,10 +5,10 @@
 ## The three commitments
 
 ### 1. Domain-Driven Design
-Software is organized around the **domain**, not the framework. A canonical glossary (`/domain-modeling` → `.context/glossary.md`) keeps the language sharp: one word per concept, synonyms explicitly avoided, value objects over primitives. The names in the code match the names the business uses.
+Software is organized around the **domain**, not the framework. A canonical glossary (`/domain-modeling` → `.ai-context/glossary.md`) keeps the language sharp: one word per concept, synonyms explicitly avoided, value objects over primitives. The names in the code match the names the business uses.
 
 ### 2. Hexagonal architecture (ports & adapters)
-The domain sits at the center, independent of delivery mechanism and infrastructure. Use cases orchestrate; ports declare what the domain needs; adapters implement it at the edges. Dependencies point inward. The **concrete** wiring (naming, DI, layering) is project-specific and lives in `.context/architecture.md` — the skills themselves stay framework-agnostic.
+The domain sits at the center, independent of delivery mechanism and infrastructure. Use cases orchestrate; ports declare what the domain needs; adapters implement it at the edges. Dependencies point inward. The **concrete** wiring (naming, DI, layering) is project-specific and lives in `.ai-context/architecture.md` — the skills themselves stay framework-agnostic.
 
 ### 3. Test-Driven Development (strict)
 RED first, always. A failing test that fails *for the right reason*, then the minimal code to green, then refactor. Tests assert **behavior**, not implementation. For a bug, the regression test is the proof it existed and is gone — never optional.
@@ -18,7 +18,7 @@ Every non-trivial task earns the same backbone (`/develop`): discover → **alig
 
 ## What this is not
 - **Not stack-agnostic in spirit.** It assumes a typed language and a domain worth modeling.
-- **Not a home for repo-specific rules.** Those live in each repo's `.context/`.
+- **Not a home for repo-specific rules.** Those live in each repo's `.ai-context/`.
 - **Not a replacement for judgment.** The skills structure the work; they don't do the thinking.
 
 ## Credit
