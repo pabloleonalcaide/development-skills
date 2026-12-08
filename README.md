@@ -63,6 +63,7 @@ flowchart TD
 | `prototype` | throwaway prototype to answer a design question |
 | `create-pr` | commit, push, open the PR (generic) |
 | `setup` | scaffold a repo's tracker / labels / domain-doc config |
+| `setup-review-docs` | mine merged PRs into `.ai-context/review/` (known non-issues, pre-PR checks, footguns) read by builder and reviewers |
 | `handoff` | compact the session for another agent, including what was approved |
 | `write-a-skill` | author skills with the house anatomy (rationalizations, red flags, verification) |
 | `disk-cleanup` | reclaim disk safely: stale worktrees (squash-merge aware), Docker test leftovers, regenerable caches |
@@ -70,12 +71,14 @@ flowchart TD
 | `session-retro` | turn recent session transcripts into evidence-backed rule proposals and learning points, saved as a pending note |
 | `retro` | debate a pending retro with the user one item at a time; apply only the approved diffs |
 
+**Reviewer agents:** `agents/standards-reviewer.md` and `agents/spec-reviewer.md` are the read-only reviewers `develop` dispatches in its hardening. The *Spec* reviewer gets the blueprint's behaviour rules (`B1…Bn`, each with the test that proves it) — outcomes, never the plan — and flags unproved rules and unrequested code.
+
 **Cores vs wrappers:** `grilling` and `domain-modeling` are model-invocable — `develop` and the model call them directly. `grill-me` / `grill-with-docs` are user-only entry points (`disable-model-invocation`); you invoke them with `/grill-me`, the model doesn't.
 
 ## Install
 
 ```bash
-./install.sh          # symlinks skills/ into ~/.claude/skills/
+./install.sh          # symlinks skills/ into ~/.claude/skills/ and agents/ into ~/.claude/agents/
 ```
 
 Or copy `skills/*` into your Claude Code skills directory. Then run `/setup` once per repo to configure its issue tracker (GitHub by default) and labels.
@@ -92,4 +95,4 @@ Some conventions are yours rather than a repo's: the tracker you file tickets in
 
 ## Credit
 
-Derived from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). `receiving-code-review` and the debugging references in `diagnose` are adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT). The process-skill anatomy, `security-hardening`, `api-design`, `observability`, `deprecation` and several techniques in `develop`/`grilling` draw on [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT). See [LICENSE](./LICENSE) and [PHILOSOPHY.md](./PHILOSOPHY.md#credit).
+Derived from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). `receiving-code-review` and the debugging references in `diagnose` are adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT). The process-skill anatomy, `security-hardening`, `api-design`, `observability`, `deprecation` and several techniques in `develop`/`grilling` draw on [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT). The traceable behaviour rules, the outcome-only reviewer prompts and triage, and `setup-review-docs` are adapted from [artberri/skills](https://github.com/artberri/skills) (MIT). See [LICENSE](./LICENSE) and [PHILOSOPHY.md](./PHILOSOPHY.md#credit).
