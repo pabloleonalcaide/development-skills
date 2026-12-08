@@ -58,6 +58,10 @@ overlay): read them from there so both skills look in the same place.
    it only after an explicit «yes» for that diff. Route by target: skills → `write-a-skill`;
    hooks/permissions → `update-config`; CLAUDE.md and memories → direct edit. Update the
    decision line to `applied in <file>` or `not applied (reason)`.
+   **A sensor is applied only once it is proved**: run it on the current code (it must pass)
+   and on a reproduction of the mistake (it must fail, printing what to do instead). Show both
+   outputs before the decision line says `applied`. A sensor that lands in a project repo is a
+   code change in that repo: it goes through that repo's own flow (branch, PR), not a direct edit.
 6. **Learning items** need no file change. If the user wants to practise one, put it where the
    settings say.
 7. **Close.** When every item has a decision, set `status: reviewed` and summarise: accepted,
@@ -78,6 +82,7 @@ overlay): read them from there so both skills look in the same place.
 - A file edited without a diff shown and a «yes» for it.
 - `status: reviewed` while an item has no decision line.
 - No counter-argument given for an item that was accepted.
+- A sensor marked `applied` with no pass/fail output shown.
 - A decision question that names an item (R1, A1…) without stating what it proposes.
 
 ## Verification

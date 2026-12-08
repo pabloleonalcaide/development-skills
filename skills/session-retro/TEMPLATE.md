@@ -22,10 +22,14 @@ interruptions, compactions) and comparison with the previous retro if there is o
 ## Rule proposals
 
 ### R1 · <short title phrased as a rule>
+- **Kind:** sensor | discoverability | guide.
 - **Observed problem:** what happened and why it is friction.
 - **Evidence:** session ids + short quote («…»). At least 2 sessions, or 1 if the cost was high.
 - **Proposal:** target (`~/.claude/CLAUDE.md` · skill `<name>` · memory of `<project>` ·
-  hook/permission in settings) and the exact text to add or change (code block or diff).
+  hook/permission in settings · lint rule or test in `<repo>`) and the exact text to add or
+  change (code block or diff).
+- **Check (sensors only):** passes on the current code because «…»; fails on the mistake
+  because «…»; prints «what to do instead».
 - **Confidence:** high | medium | low — and what would lower it.
 - **Related current rules:** the existing rule that already covers or clashes with this, or «none».
 
