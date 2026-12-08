@@ -59,6 +59,7 @@ flowchart TD
 | `api-design` | stable contracts, add-not-modify, idempotency keys (triggered by API impact) |
 | `observability` | logs/metrics/traces/alerts for the on-call's questions (triggered by observability impact) |
 | `deprecation` | consumer search, expand/contract, safe removal (deprecation branch core) |
+| `validate-architecture` | hexagonal layer-dependency and bounded-context checks; `develop`'s hardening runs its dependency rules in hexagonal repos |
 | `receiving-code-review` | verify review feedback before implementing it; push back with evidence |
 | `prototype` | throwaway prototype to answer a design question |
 | `create-pr` | commit, push, open the PR (generic) |
@@ -98,6 +99,22 @@ Or copy `skills/*` into your Claude Code skills directory. Then run `/setup` onc
   }
 }
 ```
+
+## Checking this repo
+
+```bash
+scripts/check.sh      # also runs in CI on every PR (Ubuntu and macOS's bash 3.2)
+```
+
+It fails on a skill or agent whose `name` doesn't match its folder or file, a `description` over
+1024 characters, a broken relative link, a malformed trigger eval, a shell script that doesn't
+parse, or a failing bundled test (`git-guardrails`, `create-pr`'s staged scan). A `SKILL.md`
+over 150 lines is a warning: move the detail into a sibling file.
+
+**Trigger evals.** `skills/<skill>/evals/triggers.json` (today `develop`, `diagnose`, `tdd`) lists
+requests that should and should not fire the skill, near-misses from its siblings included, as
+`{"query", "should_trigger"}`. `check.sh` validates their shape only; run them with
+`skill-creator`'s description-optimisation loop when you change a description.
 
 ## Conventions live in your repo, not here
 
