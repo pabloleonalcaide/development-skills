@@ -100,6 +100,22 @@ Or copy `skills/*` into your Claude Code skills directory. Then run `/setup` onc
 }
 ```
 
+## Checking this repo
+
+```bash
+scripts/check.sh      # also runs in CI on every PR (Ubuntu and macOS's bash 3.2)
+```
+
+It fails on a skill or agent whose `name` doesn't match its folder or file, a `description` over
+1024 characters, a broken relative link, a malformed trigger eval, a shell script that doesn't
+parse, or a failing bundled test (`git-guardrails`, `create-pr`'s staged scan). A `SKILL.md`
+over 150 lines is a warning: move the detail into a sibling file.
+
+**Trigger evals.** `skills/<skill>/evals/triggers.json` (today `develop`, `diagnose`, `tdd`) lists
+requests that should and should not fire the skill, near-misses from its siblings included, as
+`{"query", "should_trigger"}`. `check.sh` validates their shape only; run them with
+`skill-creator`'s description-optimisation loop when you change a description.
+
 ## Conventions live in your repo, not here
 
 Everything project-specific — test commands, architecture naming, CI, PR rules, the domain glossary, how work gets registered (`work-registration.md`: tracker, prefixes, branch naming) and who consumes your persisted data — lives in your repo's `.ai-context/`. The skills **read** it; they hardcode nothing.
