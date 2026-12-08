@@ -1,0 +1,12 @@
+[
+  {"query": "Let's do this test-first: red, green, refactor for the coupon validator", "should_trigger": true},
+  {"query": "Write a failing integration test for the new archive use case before implementing it", "should_trigger": true},
+  {"query": "I want to build the seat-limit rule with TDD", "should_trigger": true},
+  {"query": "Add integration tests that drive the new endpoint through its public interface", "should_trigger": true},
+  {"query": "Fix this bug test-first: the regression test must fail before the fix", "should_trigger": true},
+  {"query": "Why is this test flaky? It fails one run in ten", "should_trigger": false},
+  {"query": "Plan and deliver the whole invoice feature end to end, with blueprint and PR", "should_trigger": false},
+  {"query": "Run the test suite and tell me what fails", "should_trigger": false},
+  {"query": "Remove the deprecated sendLegacyEmail function and its callers", "should_trigger": false},
+  {"query": "Rename the file utils.ts to string-utils.ts", "should_trigger": false}
+]

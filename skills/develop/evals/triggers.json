@@ -1,0 +1,14 @@
+[
+  {"query": "Let's build the new invoice export endpoint for the billing context, ticket PD-1234", "should_trigger": true},
+  {"query": "/develop PD-5521 users can't change their avatar after the last release", "should_trigger": true},
+  {"query": "We need to remove the legacy teamPlan field from subscriptions and migrate the readers", "should_trigger": true},
+  {"query": "Analyze how the payments module handles retries and give me a verified report", "should_trigger": true},
+  {"query": "Let's implement the coupon expiry feature we discussed, start with discovery", "should_trigger": true},
+  {"query": "Refactor the license repository to split reads and writes, behaviour must stay the same", "should_trigger": true},
+  {"query": "Fix the typo in the README heading", "should_trigger": false},
+  {"query": "What does the useTeamSpaces hook return?", "should_trigger": false},
+  {"query": "Write a failing test first for the price calculator, red-green-refactor", "should_trigger": false},
+  {"query": "This test is flaky and throws a timeout only in CI, debug it", "should_trigger": false},
+  {"query": "Open a PR with what I have on this branch", "should_trigger": false},
+  {"query": "Grill me on this design before I write anything", "should_trigger": false}
+]

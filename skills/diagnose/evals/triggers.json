@@ -1,0 +1,12 @@
+[
+  {"query": "The export job started throwing 'Cannot read properties of undefined' since yesterday, debug this", "should_trigger": true},
+  {"query": "Diagnose why the dashboard takes 8 seconds to load after the last deploy", "should_trigger": true},
+  {"query": "Something is broken in checkout, the tax line is always zero for EU teams", "should_trigger": true},
+  {"query": "This integration test fails only when run with the whole suite, find out why", "should_trigger": true},
+  {"query": "Memory keeps growing in the worker until it gets OOM-killed", "should_trigger": true},
+  {"query": "Add a new endpoint to list archived spaces", "should_trigger": false},
+  {"query": "Write the tests first for the new discount rule", "should_trigger": false},
+  {"query": "Review this PR feedback and tell me which comments to accept", "should_trigger": false},
+  {"query": "Analyze the codebase and list every place that reads the plan field", "should_trigger": false},
+  {"query": "Explain how the retry policy in the queue consumer works", "should_trigger": false}
+]
