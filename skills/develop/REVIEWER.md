@@ -1,39 +1,36 @@
-# Reviewer brief — hardening subagent
+# Hardening dispatch — reviewer prompts and triage
 
-> Input for **both** axes of the hardening (phase E2). **Paste this file into the reviewer's
-> prompt verbatim**, followed by the axis and its input. Dispatch each axis as its own fresh
-> `general-purpose` subagent — never a fork: the reviewer must not inherit the author's context.
+> For the orchestrator in phase E2. The reviewers themselves are the named agents
+> `standards-reviewer` and `spec-reviewer` (`agents/` in this repo, linked into `~/.claude/agents/`
+> by `install.sh`); their rules live there. If they are not installed, dispatch a fresh
+> `general-purpose` subagent with the agent file's body pasted at the top of the prompt. **Never a
+> fork**, and never review in the authoring session.
 
-## Your role
+## What goes in each prompt
 
-You are a fresh-eyes reviewer for **one axis only** — the one named after this brief
-(*Standards* or *Spec*). Judge the diff against the input you were given for that axis and
-nothing else; the other axis is someone else's job.
+| Always | *Standards* | *Spec* |
+|---|---|---|
+| absolute repo path, base ref, the exact `git diff <base>...HEAD` command, the changed-file list | the repo's `.ai-context/` conventions; [SMELL-BASELINE.md](SMELL-BASELINE.md) **pasted in**, not linked; `.ai-context/review/*.md` if present; the overlay's extra Standards checks | the blueprint's **Behaviour** rules verbatim (with `proved by:`), **Out of scope**, the tracker task; for a bugfix, the symptom (observed → expected) |
 
-## Rules
+## What never goes in
 
-- **Read-only.** Never edit, create or delete files. Use the shell only to read (`git diff`,
-  `git log`, `grep`, `cat`).
-- **Evidence or nothing.** Every finding cites `file:line` and quotes the offending code
-  verbatim. If you cannot point at it in the code, drop it.
-- **Conventions first.** The repo's documented conventions (`.ai-context/`) outrank heuristic
-  smells. When they conflict, the convention wins and the smell is not a finding.
-- **The diff, not the codebase.** Report only what the diff introduces or changes. Pre-existing
-  debt is out of scope unless the diff makes it worse.
+The session's reasoning, hypotheses or discarded alternatives; the blueprint's Steps and
+Decisions (they describe the solution — the reviewer must judge the code, not the intent); your
+own view of the diff's quality; earlier review verdicts. Expected results are written as
+**outcomes, not solutions**: "an expired coupon is rejected with `COUPON_EXPIRED`", not "the
+`isExpired` check in `applyCoupon` returns an error".
 
-## Questions worth asking (Standards axis)
+## Triage (yours, before fixing)
 
-- **Does this reduce complexity or just relocate it?** Count the concepts a reader must hold to
-  follow the changed path, before and after. A refactor that moves code into new files without
-  lowering that count is a `should-fix`.
+Classify every finding, then act:
 
-## Output
+| Class | Meaning | Action |
+|---|---|---|
+| **Real** | confirmed against the code | fix before the gate |
+| **Already handled** | the concern is covered elsewhere — cite `file:line` | drop, say where |
+| **Speculative** | no concrete failure path you can name | drop; note it under Risks if plausible |
+| **Unrequested** | built but no `B#` asks for it | remove it, or add the rule if it was truly needed and say so under Deviations |
 
-A list ordered by severity, **at most ~400 words**:
-
-- `blocker` — wrong behavior, missing requirement, broken convention.
-- `should-fix` — real smell or gap worth fixing before the PR.
-- `nit` — optional polish.
-
-Each item: severity · `file:line` · what is wrong · the fix. If there is nothing to report,
-say **"No findings"** explicitly — never pad.
+A finding both reviewers raise (same spot, ±5 lines) is strong: don't drop it as Speculative
+without reading the code twice. Report both axes under `## Standards` and `## Spec`, unranked
+across axes.

@@ -97,9 +97,11 @@ yet: they carry their reasoning into the blueprint and the tracker task, and `/d
 Produce the plan via plan mode ([BLUEPRINT.md](BLUEPRINT.md)). **Its first three lines are the
 `kind:` front-matter** with the primary branch from Step 0 (`---` / `kind: bugfix` / `---`), in
 English and never translated — tooling (e.g. a hook that logs the task type) reads it. Then:
-context, decisions (hard ones
-flagged, with their reasoning), numbered steps, file table, **seams under test**, compatibility,
-verification. **Declare the impacts here** (yes/no each) so the later checkpoints and skills are
+context, **Behaviour** (observable rules `B1…Bn`, each with an empty `proved by:` that Build
+fills), decisions (hard ones flagged, with their reasoning), numbered steps, file table with the
+whole ripple of any contract change, **seams under test**, compatibility, verification. **Verify
+every symbol, path and import the blueprint quotes against the current code** before presenting
+it. **Declare the impacts here** (yes/no each) so the later checkpoints and skills are
 predictable: **visual, data, security, API contract, observability**. Each *yes* among the
 last three means its skill (`security-hardening`, `api-design`, `observability`) runs before
 the blueprint is final — its decisions go into Decisions and its Verification checklist into
@@ -139,21 +141,19 @@ not closed in B — go back rather than patch it into the plan.
    internals → Checkpoint 3. **Print the RED summary** (tests, failure reason) and continue to
    GREEN in the same turn — the RED gate enforces *order*, not approval.
 2. **Hardening — two axes in parallel + mechanical.** Freeze the diff (`git diff <base>...HEAD`)
-   and launch **two fresh subagents in parallel** (`general-purpose`, never a fork), each
-   prompt starting with [REVIEWER.md](REVIEWER.md) **pasted in**, then its own input and a
-   capped report (~400 words):
-   - *Standards* — input: the diff + the repo's `.ai-context/` + [SMELL-BASELINE.md](SMELL-BASELINE.md)
-     **pasted into the prompt**, not linked (a smell named without its definition finds different
-     things on each run). Real tests through the named seams? Value objects over primitives?
-     Ports/adapters respected? Defensive smells? Documented repo conventions **outrank** the
-     heuristic smells.
-   - *Spec* — input: the diff + the approved blueprint + the tracker task. Does the diff implement
-     **what was actually asked for**? Missing requirements, scope creep, or requirements
-     implemented wrong.
+   and launch **two fresh reviewers in parallel, in one message** — the named agents
+   `standards-reviewer` and `spec-reviewer` (never a fork). Build each prompt and triage the
+   findings per [REVIEWER.md](REVIEWER.md):
+   - *Standards* — the diff against the repo's `.ai-context/`, [SMELL-BASELINE.md](SMELL-BASELINE.md)
+     **pasted in** (a smell named without its definition finds different things on each run) and
+     the review docs in `.ai-context/review/` if present.
+   - *Spec* — the diff against the blueprint's **Behaviour** rules and their `proved by:` tests,
+     the out-of-scope list and the task. It gets **outcomes, not the plan**: no steps, no
+     decisions, no session reasoning. Missing or unproved rules, wrong edge cases, unrequested
+     code and (bugfix) a masked symptom.
 
-   Report the results under `## Standards` and `## Spec` without re-ranking across axes — kept
-   apart, a clean Standards pass can't hide a Spec failure (clean code that builds the wrong thing
-   still fails).
+   Report under `## Standards` and `## Spec` without re-ranking across axes — kept apart, a clean
+   Standards pass can't hide a Spec failure.
    - *Mechanical* — run [scripts/guard-bar.sh](scripts/guard-bar.sh) `<base>`: it lists added
      suppressions (`@ts-ignore`, `eslint-disable`, `biome-ignore`, coverage ignores), skipped or
      focused tests, loose assertions, stubs, deleted tests/assertions and quality-bar changes in
@@ -228,6 +228,13 @@ in one line, then invokes them directly (they are *not* the user-only `grill-me`
 wrappers). **Entry-points** (the rest) are direct user skills: the router **suggests** them; on
 your explicit "yes" it runs the full skill (never a diluted inline version, never silently).
 
+**Which "yes" covers what.** The branch's execution core (`tdd`, `diagnose`, `deprecation`) and
+`create-pr` are **named in the blueprint** (Branch, Steps), so approving the blueprint *is* the
+explicit yes for them — don't ask again in E. Inside `develop`, `diagnose`'s "show the
+hypotheses" step prints them ranked and continues; it stops only when none survives
+instrumentation (Checkpoint 3). Everything else (`prototype`, `to-tickets`, and the impact skills
+before the blueprint exists) still needs its own one-line suggestion and your "yes".
+
 | Skill | Phase | Default |
 |-------|-------|---------|
 | `grilling` (core) | B | almost always — the alignment interview |
@@ -256,12 +263,15 @@ your explicit "yes" it runs the full skill (never a diluted inline version, neve
 | "It's small, no need to align" | Small tasks with an unstated assumption produce the biggest rewrites. Infer + confirm takes one line. |
 | "I'll write the code and then the test" | Plan approval does not exempt TDD. RED first, always. |
 | "Let me ask again before pushing" | The approved blueprint authorized commits, push and PR. Re-asking is noise; only a Checkpoint stops the flow. |
-| "Hardening can be a fork, it's faster" | A fork inherits the author's context and reviews with the author's blind spots. Fresh `general-purpose` subagents only. |
+| "Hardening can be a fork, it's faster" | A fork inherits the author's context and reviews with the author's blind spots. Fresh named reviewers only. |
+| "I'll give the Spec reviewer the whole blueprint, more context helps" | The steps describe the solution; a reviewer who knows the intended fix checks the intent, not the code. Behaviour rules only. |
 
 ## Red Flags
 
 - A commit exists before the blueprint was approved, or on the main branch.
 - A test reaches no seam named in the blueprint.
+- A `B#` reaches hardening with an empty `proved by:`, or the blueprint quotes a symbol that
+  doesn't exist.
 - The hardening ran on a moving diff (code changed while reviewers were reading).
 - The closing repeats the blueprint, lists files, or hides a skipped/failed gate.
 - Out-of-scope changes folded into the PR instead of noted.
@@ -271,7 +281,7 @@ your explicit "yes" it runs the full skill (never a diluted inline version, neve
 
 - [ ] Blueprint approved, branch created by hand, no commits on main
 - [ ] Ticket premises listed and marked verified/assumed before the grilling
-- [ ] RED observed for each behavior before its GREEN
+- [ ] RED observed for each behavior before its GREEN; every `B#` has `proved by:` filled
 - [ ] Both hardening axes (+ mechanical) reported; findings fixed or justified
 - [ ] Gate commands discovered and run; output green (or failure reported)
 - [ ] PR explainer built and linked from (or embedded in) the PR; the closing says which
