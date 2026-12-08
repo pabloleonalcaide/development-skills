@@ -59,6 +59,7 @@ flowchart TD
 | `api-design` | stable contracts, add-not-modify, idempotency keys (triggered by API impact) |
 | `observability` | logs/metrics/traces/alerts for the on-call's questions (triggered by observability impact) |
 | `deprecation` | consumer search, expand/contract, safe removal (deprecation branch core) |
+| `validate-architecture` | hexagonal layer-dependency and bounded-context checks; `develop`'s hardening runs its dependency rules in hexagonal repos |
 | `receiving-code-review` | verify review feedback before implementing it; push back with evidence |
 | `prototype` | throwaway prototype to answer a design question |
 | `create-pr` | commit, push, open the PR (generic) |
