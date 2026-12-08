@@ -4,7 +4,8 @@ New code: endpoint, use case, domain behavior. Execution core = **TDD loop, RED-
 
 Delegate the loop to `/tdd`. Before coding, read the repo's `.ai-context/`:
 `architecture*.md` (which layering/pattern), `testing.md` (which test level + conventions),
-`good_practices.md` (the matching checklist), `styling.md` (naming, commits).
+`good_practices.md` (the matching checklist), `styling.md` (naming, commits), and
+`PRE_PR_REVIEW.md` + `FOOTGUNS.md` from `~/.claude/review-docs/<owner>/<repo>/` if present (the defects this repo repeats).
 
 > The concrete naming and wiring of your architecture (use-case entry points, DI registration,
 > layer boundaries) is **project-specific** and lives in `.ai-context/architecture.md` — this file
@@ -28,7 +29,10 @@ internals — that's a design gap (Checkpoint 3).
 2. Minimal code to green. No more than the test demands.
 3. Refactor with tests green. Apply architecture rules (layer deps, value objects over
    primitives, ports/adapters, DI registration) per `.ai-context/architecture.md`.
-4. Repeat per behavior. One behavior = one test = (ideally) one atomic commit.
+4. Fill the blueprint's `proved by:` slot for the rule(s) the test covers (`path › test name`).
+5. Repeat per rule. One rule = one test = (ideally) one atomic commit. Before hardening, every
+   `B#` has a test or a `manual — <why>`; a rule left empty is unfinished work, not a reviewer's
+   job to find.
 
 ## Notes
 

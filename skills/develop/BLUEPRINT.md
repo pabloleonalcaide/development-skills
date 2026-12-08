@@ -20,6 +20,19 @@ What and why, in one short paragraph. Link the tracker task / source.
 ## Branch
 feature | bugfix | refactor | deprecation | analysis  — and one line on why.
 
+## Behaviour
+What must be true when the work is done, as **observable rules** numbered `B1…Bn` — outcomes a
+test (or a person) can check, never the solution. Each rule carries a `proved by:` slot, left
+empty here and filled during Build with the test that proves it (`path › test name`), or
+`manual — <why>` when no automated test can reach it.
+
+- **B1** — <observable rule> · _proved by:_
+- **B2** — <observable rule> · _proved by:_
+
+For a refactor the rules are the behaviours that must **not** change; for a bugfix, B1 is the
+corrected behaviour (observed → expected). The *Spec* reviewer receives these rules, not the
+plan, and flags any code that no rule asks for.
+
 ## Decisions
 The resolved decision tree from the alignment grilling (scope, needs, trade-offs). Bullet each call made.
 Flag the **hard** ones (⚑ — hard to reverse, surprising without context, a real trade-off) and
@@ -32,13 +45,18 @@ Numbered, ordered by dependency. Each step small enough to be one atomic commit.
 | File | Action (new/edit/delete) | Why |
 |------|--------------------------|-----|
 
+**Every symbol, path and import quoted in this blueprint is verified against the current code**
+before it is presented — an identifier that doesn't exist is the most common plan defect. When a
+type, signature or contract changes, list **the whole ripple** (every caller, implementer, test
+and fixture that must follow) in this table, not just the file where the change starts.
+
 ## Seams under test
 The public interfaces through which each behavior is observed (endpoint, use case, rendered
 page…). Prefer existing seams and the highest level that reaches the behavior. Mark any **new**
 seam and point to the decision in B that introduced it — ideally there are none.
 
-| Behavior | Seam | New? |
-|----------|------|------|
+| Rule (B#) | Seam | New? |
+|-----------|------|------|
 
 ## Visual impact
 **yes / no.** If yes → browser confirmation is a hard checkpoint before `/create-pr`.
