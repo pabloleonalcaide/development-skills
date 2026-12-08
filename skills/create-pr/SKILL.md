@@ -26,6 +26,14 @@ Ship the finished work as a pull request. The branch already exists (created in 
    - **Check what was staged** before committing: `git status --short` and
      `git diff --cached --stat`. `git add` can silently stage nothing (wrong path, ignored file)
      or capture only a rename without its edits; fix the staging before committing.
+   - **Scan what was staged** with [scripts/scan-staged.sh](scripts/scan-staged.sh) (pass any
+     extra pattern your overlay lists, e.g. internal hostnames). It checks only added lines for
+     env files, private keys, tokens, hard-coded credentials and absolute paths with a user name
+     (`/Users/<name>/`, `/home/<name>/`). **On any hit, stop before committing**: unstage or fix
+     it. A false positive (a test fixture, a documented example) is committed only with the
+     user's ok, and the report says so.
+   - One file mixing two topics is split across commits without `git add -p` (interactive):
+     see [PARTIAL-STAGING.md](PARTIAL-STAGING.md).
    - Never silence `git commit` output: a failing pre-commit hook aborts the commit and its error is the only signal. After each commit, check the exit code and that `git log -1 --oneline` shows it; if a hook reformatted files, re-stage and commit again before pushing.
    - Never `git stash`, `git reset --hard` or force-push to recover state without asking: show
      `git status` and wait for the user.
