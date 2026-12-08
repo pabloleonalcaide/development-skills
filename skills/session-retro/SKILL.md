@@ -54,7 +54,18 @@ Defaults below; the overlay may override any of them (and `/retro` must use the 
    Heuristic flags («correction?», «Exit code 1») include false positives — verify before
    citing. Don't write helper files; one-off `python3 -I -c` / `jq` is fine.
 6. **Classify** each real pattern:
-   - **Rule** → the agent should behave differently; target a specific file and write the text.
+   - **Rule** → the agent should behave differently. Give it a **kind**:
+     - **sensor** — a check that catches the mistake mechanically (hook, lint rule, structural
+       test, type). **Preferred whenever a machine can detect it**: a sensor fires every time, a
+       written rule only when it is remembered. State what it checks, that it passes on the
+       current code and fails on the mistake, and the message it prints, which must say what to
+       do instead. Personal sensors go in `~/.claude` (hooks); one that lives in a project repo
+       is versioned code — say so in the proposal.
+     - **discoverability** — the rule already exists (step 3) but was not followed. Don't repeat
+       it: propose a sensor for it, a sharper skill trigger, or moving it to where it is read at
+       the moment it matters.
+     - **guide** — written text (CLAUDE.md, skill, memory) for what no machine can check:
+       judgement, order of work, communication.
    - **Learning** → the user's own habits (missing context in prompts, unclear asks, tasks worth
      splitting or delegating, skills they keep forgetting).
    - **Discard** → isolated, noise, or already covered.
@@ -70,6 +81,7 @@ Defaults below; the overlay may override any of them (and `/retro` must use the 
 | "One clear correction is enough evidence" | One case is an anecdote; require ≥2 sessions unless the cost was high, and say which. |
 | "More proposals = more value" | A list of 15 never gets reviewed; 3–7 solid items do. |
 | "The regex flagged it, so it's a correction" | Many hits are confirmations; drill down before citing. |
+| "The rule exists but wasn't clear, I'll add a stronger one" | A second wording of an ignored rule gets ignored too. Classify it as discoverability: a sensor or a better place. |
 
 ## Red Flags
 
