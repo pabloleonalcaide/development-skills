@@ -28,8 +28,6 @@ Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give
 9. **Differential loop.** Run the same input through old-version vs new-version (or two configs) and diff outputs.
 10. **HITL bash script.** Last resort. If a human must click, drive _them_ with `scripts/hitl-loop.template.sh` so the loop is still structured. Captured output feeds back to you.
 
-Build the right feedback loop, and the bug is 90% fixed.
-
 ### Iterate on the loop itself
 
 Treat the loop as a product. Once you have _a_ loop, ask:
@@ -51,9 +49,7 @@ Two common sources of flakiness in test suites:
 
 ### When you genuinely cannot build a loop
 
-Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to hypothesise without a loop.
-
-Do not proceed to Phase 2 until you have a loop you believe in.
+Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to Phase 2 without a loop you believe in.
 
 ## Phase 2 — Reproduce
 
@@ -93,11 +89,8 @@ Tool preference:
 
 **Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
 
-**Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
-
-- **Beat the noise, not just the mean.** Run baseline and candidate several times; a change only counts if it improves beyond the run-to-run variance.
-- **Neutral = revert.** A change that doesn't clearly beat the noise is reverted, even if it "should" help — it adds complexity for no measured gain.
-- **Keep a ledger of every attempt**, including the reverted ones (`PERF-LEDGER.md` in the scratchpad: change · measurement before/after · kept/reverted · why), and link it from the report or the task. Dead ideas stay dead instead of being retried next time.
+**Perf branch.** For performance regressions, measure a baseline first, beat the run-to-run noise,
+revert anything neutral and keep a ledger of every attempt — see [PERFORMANCE.md](PERFORMANCE.md).
 
 ## Phase 5 — Fix + regression test
 
