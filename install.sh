@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Symlink every skill and agent in this repo into your Claude Code directories.
-# Usage: ./install.sh            (installs to ~/.claude/skills and ~/.claude/agents)
-#        CLAUDE_SKILLS_DIR=... CLAUDE_AGENTS_DIR=... ./install.sh
+# Symlink every skill, agent and hook in this repo into your Claude Code directories.
+# Hooks are only linked, never registered: enabling one is an explicit edit of settings.json.
+# Usage: ./install.sh   (installs to ~/.claude/skills, ~/.claude/agents and ~/.claude/hooks)
+#        CLAUDE_SKILLS_DIR=... CLAUDE_AGENTS_DIR=... CLAUDE_HOOKS_DIR=... ./install.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SKILLS_DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
 AGENTS_DEST="${CLAUDE_AGENTS_DIR:-$HOME/.claude/agents}"
-mkdir -p "$SKILLS_DEST" "$AGENTS_DEST"
+HOOKS_DEST="${CLAUDE_HOOKS_DIR:-$HOME/.claude/hooks}"
+mkdir -p "$SKILLS_DEST" "$AGENTS_DEST" "$HOOKS_DEST"
 
 link() {
   local src="$1" target="$2"
@@ -28,5 +30,11 @@ for agent in "$ROOT"/agents/*.md; do
   link "$agent" "$AGENTS_DEST/$(basename "$agent")"
 done
 
+for hook in "$ROOT"/hooks/*.pl; do
+  [ -e "$hook" ] || continue
+  link "$hook" "$HOOKS_DEST/$(basename "$hook")"
+done
+
 echo
+echo "Hooks are linked, not enabled. To enable one, see README.md (Hooks)."
 echo "Done. Next: run /setup inside a repo to configure its issue tracker and labels."

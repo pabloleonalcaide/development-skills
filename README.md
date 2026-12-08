@@ -78,10 +78,26 @@ flowchart TD
 ## Install
 
 ```bash
-./install.sh          # symlinks skills/ into ~/.claude/skills/ and agents/ into ~/.claude/agents/
+./install.sh          # symlinks skills/, agents/ and hooks/ into ~/.claude/{skills,agents,hooks}/
 ```
 
 Or copy `skills/*` into your Claude Code skills directory. Then run `/setup` once per repo to configure its issue tracker (GitHub by default) and labels.
+
+## Hooks (opt-in)
+
+`install.sh` links the hooks into `~/.claude/hooks/` but never enables them. Enable one by adding it to `~/.claude/settings.json`.
+
+- **`git-guardrails.pl`** (`PreToolUse` on `Bash`) denies `git add -A`/`--all`, force pushes (`--force`, `-f`, `+ref`; `--force-with-lease` is allowed), skipping hooks (`--no-verify`, `commit -n`) and turning signing off. Heredocs, quoted strings and comments are ignored, so a commit message that mentions a flag is not blocked. The denial tells the agent what to do instead, or to ask you to run it with `!`. It catches slips, not someone set on getting round it. Tests: `bash hooks/test-git-guardrails.sh`.
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "perl ~/.claude/hooks/git-guardrails.pl" } ] }
+    ]
+  }
+}
+```
 
 ## Conventions live in your repo, not here
 
@@ -95,4 +111,4 @@ Some conventions are yours rather than a repo's: the tracker you file tickets in
 
 ## Credit
 
-Derived from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). `receiving-code-review` and the debugging references in `diagnose` are adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT). The process-skill anatomy, `security-hardening`, `api-design`, `observability`, `deprecation` and several techniques in `develop`/`grilling` draw on [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT). The traceable behaviour rules, the outcome-only reviewer prompts and triage, and `setup-review-docs` are adapted from [artberri/skills](https://github.com/artberri/skills) (MIT). See [LICENSE](./LICENSE) and [PHILOSOPHY.md](./PHILOSOPHY.md#credit).
+Derived from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). `receiving-code-review` and the debugging references in `diagnose` are adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT). The process-skill anatomy, `security-hardening`, `api-design`, `observability`, `deprecation` and several techniques in `develop`/`grilling` draw on [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT). The traceable behaviour rules, the outcome-only reviewer prompts and triage, `setup-review-docs`, the guide/sensor split in `session-retro`, `create-pr`'s staged scan and partial staging, and `git-guardrails` are adapted from [artberri/skills](https://github.com/artberri/skills) (MIT). See [LICENSE](./LICENSE) and [PHILOSOPHY.md](./PHILOSOPHY.md#credit).
