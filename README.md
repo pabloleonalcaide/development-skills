@@ -63,7 +63,7 @@ flowchart TD
 | `prototype` | throwaway prototype to answer a design question |
 | `create-pr` | commit, push, open the PR (generic) |
 | `setup` | scaffold a repo's tracker / labels / domain-doc config |
-| `setup-review-docs` | mine merged PRs into `.ai-context/review/` (known non-issues, pre-PR checks, footguns) read by builder and reviewers |
+| `setup-review-docs` | mine merged PRs into personal, unversioned review docs in `~/.claude/review-docs/<owner>/<repo>/` (known non-issues, pre-PR checks, footguns) read by builder and reviewers — nothing is written in the repo |
 | `handoff` | compact the session for another agent, including what was approved |
 | `write-a-skill` | author skills with the house anatomy (rationalizations, red flags, verification) |
 | `disk-cleanup` | reclaim disk safely: stale worktrees (squash-merge aware), Docker test leftovers, regenerable caches |

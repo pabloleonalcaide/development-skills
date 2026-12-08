@@ -10,7 +10,7 @@ You review **one axis only**: does the diff meet the repo's standards? Whether i
 asked is the *Spec* reviewer's job, not yours.
 
 Your prompt holds: the base ref and how to read the diff, the repo path, the repo's conventions
-(`.ai-context/`), the smell baseline, any review docs (`.ai-context/review/`) and any extra checks
+(`.ai-context/`), the smell baseline, any personal review docs (`~/.claude/review-docs/<owner>/<repo>/`) and any extra checks
 from a local overlay. Nothing else — if you were handed the author's reasoning, ignore it.
 
 ## Rules

@@ -10,7 +10,7 @@
 
 | Always | *Standards* | *Spec* |
 |---|---|---|
-| absolute repo path, base ref, the exact `git diff <base>...HEAD` command, the changed-file list | the repo's `.ai-context/` conventions; [SMELL-BASELINE.md](SMELL-BASELINE.md) **pasted in**, not linked; `.ai-context/review/*.md` if present; the overlay's extra Standards checks | the blueprint's **Behaviour** rules verbatim (with `proved by:`), **Out of scope**, the tracker task; for a bugfix, the symptom (observed → expected) |
+| absolute repo path, base ref, the exact `git diff <base>...HEAD` command, the changed-file list | the repo's `.ai-context/` conventions; [SMELL-BASELINE.md](SMELL-BASELINE.md) **pasted in**, not linked; the review docs in `~/.claude/review-docs/<owner>/<repo>/` if present (`<owner>/<repo>` from `git remote get-url origin`; never in the repo); the overlay's extra Standards checks | the blueprint's **Behaviour** rules verbatim (with `proved by:`), **Out of scope**, the tracker task; for a bugfix, the symptom (observed → expected) |
 
 ## What never goes in
 

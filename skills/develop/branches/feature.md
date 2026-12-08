@@ -5,7 +5,7 @@ New code: endpoint, use case, domain behavior. Execution core = **TDD loop, RED-
 Delegate the loop to `/tdd`. Before coding, read the repo's `.ai-context/`:
 `architecture*.md` (which layering/pattern), `testing.md` (which test level + conventions),
 `good_practices.md` (the matching checklist), `styling.md` (naming, commits), and
-`review/PRE_PR_REVIEW.md` + `review/FOOTGUNS.md` if present (the defects this repo repeats).
+`PRE_PR_REVIEW.md` + `FOOTGUNS.md` from `~/.claude/review-docs/<owner>/<repo>/` if present (the defects this repo repeats).
 
 > The concrete naming and wiring of your architecture (use-case entry points, DI registration,
 > layer boundaries) is **project-specific** and lives in `.ai-context/architecture.md` — this file

@@ -146,7 +146,7 @@ not closed in B — go back rather than patch it into the plan.
    findings per [REVIEWER.md](REVIEWER.md):
    - *Standards* — the diff against the repo's `.ai-context/`, [SMELL-BASELINE.md](SMELL-BASELINE.md)
      **pasted in** (a smell named without its definition finds different things on each run) and
-     the review docs in `.ai-context/review/` if present.
+     the personal review docs in `~/.claude/review-docs/<owner>/<repo>/` if present (unversioned, see `setup-review-docs`).
    - *Spec* — the diff against the blueprint's **Behaviour** rules and their `proved by:` tests,
      the out-of-scope list and the task. It gets **outcomes, not the plan**: no steps, no
      decisions, no session reasoning. Missing or unproved rules, wrong edge cases, unrequested

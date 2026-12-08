@@ -1,6 +1,8 @@
+Mined through: <YYYY-MM-DD> · PR #<n>
+
 # Footguns
 
-Mistakes that are easy to make in this repo and costly when made. Maintained by
+Mistakes that are easy to make in this repo and costly when made. Personal, unversioned — lives in `~/.claude/review-docs/<owner>/<repo>/`, maintained by
 `/setup-review-docs`.
 
 ## <Short name>
