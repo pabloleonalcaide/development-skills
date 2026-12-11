@@ -1,6 +1,6 @@
 ---
 name: spec-reviewer
-description: Fresh-eyes, read-only reviewer for the Spec axis of /develop's hardening — checks that a frozen diff proves every expected behaviour rule (B1…Bn) and builds nothing that no rule asks for. Use only when /develop's phase E2 dispatches it with the diff and the behaviour rules in the prompt; not for open pull requests or general code questions.
+description: Fresh-eyes, read-only reviewer for the Spec axis of /harden — checks that a frozen diff proves every expected behaviour rule (B1…Bn) and builds nothing that no rule asks for. Use only when /harden (run alone or by /develop) dispatches it with the diff and the behaviour rules in the prompt; not for open pull requests or general code questions.
 tools: Read, Grep, Glob, Bash
 ---
 

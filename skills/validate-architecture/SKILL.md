@@ -1,6 +1,6 @@
 ---
 name: validate-architecture
-description: Validate hexagonal-architecture rules — layer dependency direction, bounded-context isolation, required decorators and, on request, design-quality checks. Use when reviewing code structure, checking layer dependencies, or before committing changes in projects with domain/use-cases/infrastructure layers. Run by /develop's hardening (dependency rules only) in such repos.
+description: Validate hexagonal-architecture rules — layer dependency direction, bounded-context isolation, required decorators and, on request, design-quality checks. Use when reviewing code structure, checking layer dependencies, or before committing changes in projects with domain/use-cases/infrastructure layers. Run by /harden (dependency rules only) in such repos.
 ---
 
 # Architecture Validator
@@ -13,7 +13,7 @@ Works with any project that follows `domain/`, `use-cases/`, `infrastructure/` l
 
 - The repo has no `domain/`, `use-cases/`, `infrastructure/` layers: the rules have nothing to
   classify. Use `/develop`'s Standards review against `.ai-context/` instead.
-- General code-quality or smell review: that is the Standards reviewer and `SMELL-BASELINE.md`.
+- General code-quality or smell review: that is `/harden`'s Standards reviewer and its `SMELL-BASELINE.md`.
 - Non-TypeScript code: the scope and the import checks assume `.ts`.
 
 ## Usage
@@ -26,7 +26,7 @@ Accepts an optional argument:
 - **A base ref** (`--base <ref>`, as `/develop` passes it): validates the `.ts` files changed in
   `git diff --name-only <ref>...HEAD` (excludes tests and deletions)
 
-**Non-interactive mode.** When another skill runs this one (e.g. `/develop` phase E.2), run
+**Non-interactive mode.** When another skill runs this one (e.g. `/harden`), run
 steps 1–4 and 7 only: skip the question in step 5 and the judgment rules. The caller treats
 CRITICAL and ERROR as findings to fix; it never stops the flow to ask.
 

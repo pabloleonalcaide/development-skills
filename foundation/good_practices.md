@@ -1,6 +1,6 @@
 # Good practices (core)
 
-The review checklist and the smells to avoid. `develop`'s hardening (Standards axis) applies this.
+The review checklist and the smells to avoid. `harden`'s Standards axis applies this.
 
 ## When to use each layer
 

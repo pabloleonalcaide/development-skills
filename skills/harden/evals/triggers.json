@@ -1,0 +1,10 @@
+[
+  {"query": "I'm done with this branch, harden it before I open the PR", "should_trigger": true},
+  {"query": "Run the standards and spec reviewers on my branch against main", "should_trigger": true},
+  {"query": "Before the PR, get a fresh review of the diff and check nothing loosened the test bar", "should_trigger": true},
+  {"query": "/harden origin/main", "should_trigger": true},
+  {"query": "Address the review comments on PR 412", "should_trigger": false},
+  {"query": "Open a PR with what I have on this branch", "should_trigger": false},
+  {"query": "Let's build the invoice export endpoint, ticket PD-1234", "should_trigger": false},
+  {"query": "Check the layer dependencies of this file", "should_trigger": false}
+]

@@ -1,6 +1,11 @@
+---
+kind: analysis
+---
 # Analysis — <topic>
 
-> Output of the `analysis` branch. No PR. Post to the tracker task if one exists; otherwise keep in the scratchpad.
+> Output of `analyze`. No PR. Post to the tracker task if one exists; otherwise keep in the
+> scratchpad. The front-matter is machine-read (task-type logging, as in `develop`'s blueprint):
+> keep it as the first three lines, in English.
 
 ## Context
 What was investigated and why. Scope and boundaries of the analysis.

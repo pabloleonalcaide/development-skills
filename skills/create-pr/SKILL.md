@@ -46,9 +46,10 @@ Ship the finished work as a pull request. The branch already exists (created in 
    - **Body**: what / why + a link to the tracker task. Keep it short — detail lives in the task. If that task has subtasks, link the subtask this change implements, never the parent; ask if it's ambiguous.
    - **Before / after** and **Flow** sections, only when step 5 produced something — dropped
      entirely otherwise, never "N/A".
-   - **Explainer** (when the caller, e.g. `/develop`, passes one): a URL goes on its own line under
-     the what/why ("Full explanation: <URL>"); a markdown explainer is appended at the end of the
-     body as-is (already wrapped in `<details>`). Without one, nothing changes.
+   - **Explainer** (built per [EXPLAINER.md](EXPLAINER.md) when the caller, e.g. `/develop`, asks
+     for one or the user does): a URL goes on its own line under the what/why ("Full
+     explanation: <URL>"); a markdown explainer is appended at the end of the body inside
+     `<details>`. Without one, nothing changes.
    - **Reviewers / labels / CI**: apply whatever your repo documents in `.ai-context/`. This skill hardcodes none.
    - **Body as a file**: write the body to a file outside the repo tree (scratchpad / temp dir)
      with the media copied next to it, and pass `--body-file` plus one `--attach '<file>#<alt>'`
@@ -108,4 +109,4 @@ of that review round.
 ## Notes
 
 - This is the **generic** delivery skill. Anything repo-specific — required reviewers, CI gates, a PR template, protected-branch rules, a branch-naming convention — belongs in your repo's `.ai-context/`, not here.
-- **Non-analysis branches only.** An `analysis` task produces a report, not a PR.
+- **Code changes only.** An `analyze` task produces a report, not a PR.

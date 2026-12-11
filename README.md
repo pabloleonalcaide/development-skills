@@ -8,7 +8,7 @@ At its center is `develop`: a thin **router** that gives every non-trivial task 
 
 ## The flow
 
-`develop` routes each task through five phases and one of five branches. Step 0 picks the branch; phases A–D are common to every branch that ships code, and the branch decides what *Build* means inside phase E. The `analysis` branch leaves after discovery with a verified report.
+`develop` routes each task through five phases and one of four branches. Step 0 picks the branch; phases A–D are common to every branch, and the branch decides what *Build* means inside phase E. An analysis task is handed to `analyze`, which ends in a verified report.
 
 ```mermaid
 flowchart TD
@@ -18,11 +18,11 @@ flowchart TD
     B --> C{"C · Blueprint<br/>⏸ the single human approval gate<br/>behaviour rules B1…Bn · seams under test · impacts"}
     C -->|approved| D["D · Registration<br/>tracker task + branch by hand"]
     D --> E1["E.1 · Build — the branch's core<br/>feature: tdd, RED first · bugfix: diagnose → regression test<br/>refactor: existing tests · deprecation: consumers at 0 / expand-contract"]
-    E1 --> E2["E.2 · Harden a frozen diff<br/>standards-reviewer ∥ spec-reviewer · guard-bar.sh · validate-architecture"]
+    E1 --> E2["E.2 · /harden a frozen diff<br/>standards-reviewer ∥ spec-reviewer · guard-bar.sh · validate-architecture"]
     E2 --> E3["E.3 · CI gate, discovered from the repo"]
     E3 --> E4["E.4 · PR explainer"]
     E4 --> PR(["E.5 · /create-pr"])
-    A -->|analysis| AN["findings with evidence<br/>blind adversarial verification"]
+    S0 -->|analysis| AN["/analyze<br/>findings with evidence · blind adversarial verification"]
     AN --> REP(["Report — no PR"])
 ```
 
@@ -32,9 +32,9 @@ flowchart TD
 | bugfix | something broken | `diagnose` → RED regression test, written blind to the fix | regression green → PR |
 | refactor | behavior-preserving | existing tests as contract | tests still green → PR |
 | deprecation | remove / rename / migrate away | `deprecation` — consumer search, expand/contract | consumers at 0 or step declared → PR |
-| analysis | audit, no code | discovery + blind adversarial verification | verified report — no PR |
+| analysis | audit, no code | handed to `analyze`: discovery + blind adversarial verification | verified report — no PR |
 
-The router is `skills/develop/SKILL.md`; each phase's rules live in `PHASES.md` and each branch's core in `branches/<branch>.md`.
+The router is `skills/develop/SKILL.md`; phases A–D live in `PHASES.md`, phase E in `IMPLEMENTATION.md`, the hard stops in `CHECKPOINTS.md` and each branch's core in `branches/<branch>.md` (all with the same sections: Loop · Proved by · Exit evidence · Notes). Every hand-off to a fresh agent follows `BLIND-DISPATCH.md`.
 
 ### What you decide, and what runs on its own
 
@@ -53,20 +53,20 @@ The closing reports by exception: the PR, the explainer, and only deviations, ri
 
 Besides steps and files, the blueprint lists **behaviour rules** `B1…Bn`: observable outcomes, each with a `proved by:` slot that Build fills with the test that proves it (or marks as manual, with a reason). Every symbol, path and import the blueprint quotes is checked against the current code before you see it, and a contract change lists its whole ripple.
 
-**Impacts drive the specialist skills.** The blueprint declares five impacts (yes/no): visual and data arm checkpoints; security, API contract and observability each run their skill (`security-hardening`, `api-design`, `observability`) before the blueprint is final, and its verification checklist feeds the *Standards* reviewer.
+**Impacts drive the specialist skills.** The blueprint's Impacts table is the single registry of impacts (yes/no each; a new kind of impact is one more row): visual and data arm checkpoints; security, API contract and observability each run their skill (`security-hardening`, `api-design`, `observability`) before the blueprint is final, and its verification checklist feeds the *Standards* reviewer.
 
 ### Hardening
 
-The diff is frozen and reviewed along separate axes, reported apart so a clean one can't hide a failing one:
+`harden` freezes the diff and reviews it along separate axes, reported apart so a clean one can't hide a failing one. `develop` runs it in phase E; you can also run `/harden` on any branch before its PR:
 
 - **Standards**: the read-only `standards-reviewer` agent judges the diff against the repo's `.ai-context/`, the smell baseline and your review docs (`setup-review-docs`).
 - **Spec**: the read-only `spec-reviewer` agent gets the behaviour rules and the task, **never the plan or the session's reasoning**, and checks that every rule is implemented and proved, that nothing unrequested was built and, for a bugfix, that the fix doesn't mask the symptom.
-- **Mechanical**: `develop/scripts/guard-bar.sh` lists anything in the diff that lowers the quality bar (suppressions, skipped or deleted tests, loose assertions, weakened config).
+- **Mechanical**: `harden/scripts/guard-bar.sh` lists anything in the diff that lowers the quality bar (suppressions, skipped or deleted tests, loose assertions, weakened config).
 - **Architecture**: in repos with `domain/`, `use-cases/` and `infrastructure/` layers, `validate-architecture` runs its dependency rules.
 
 Every finding is triaged as **Real**, **Already handled**, **Speculative** or **Unrequested** before anything is fixed.
 
-**Every PR carries an explainer** for a reviewer with no context: the problem, the chosen solution and the alternatives discarded, before/after screenshots or a diagram when there is something to see, and how to verify it (`develop/PR-EXPLAINER.md`). It is a page linked from the PR when the harness can publish one (e.g. Claude Code Artifacts), and a `<details>` block in the PR body otherwise.
+**Every PR carries an explainer** for a reviewer with no context: the problem, the chosen solution and the alternatives discarded, before/after screenshots or a diagram when there is something to see, and how to verify it (`create-pr/EXPLAINER.md`). It is a page linked from the PR when the harness can publish one (e.g. Claude Code Artifacts), and a `<details>` block in the PR body otherwise.
 
 ## Skills
 
@@ -80,11 +80,13 @@ Every finding is triaged as **Real**, **Already handled**, **Speculative** or **
 | `to-tickets` | break a plan into independently-grabbable tracer-bullet tickets |
 | `tdd` | red-green-refactor loop |
 | `diagnose` | disciplined reproduce → root-cause → regression-test loop |
+| `analyze` | verified findings report for an audit or investigation — evidence per claim, blind verification, no PR |
+| `harden` | pre-PR review of a frozen diff: Standards ∥ Spec reviewers, `guard-bar.sh`, architecture rules, triage |
 | `security-hardening` | threat model + controls at design time (triggered by security impact) |
 | `api-design` | stable contracts, add-not-modify, idempotency keys (triggered by API impact) |
 | `observability` | logs/metrics/traces/alerts for the on-call's questions (triggered by observability impact) |
 | `deprecation` | consumer search, expand/contract, safe removal (deprecation branch core) |
-| `validate-architecture` | hexagonal layer-dependency and bounded-context checks; `develop`'s hardening runs its dependency rules in hexagonal repos |
+| `validate-architecture` | hexagonal layer-dependency and bounded-context checks; `harden` runs its dependency rules in hexagonal repos |
 | `receiving-code-review` | verify review feedback before implementing it; push back with evidence |
 | `prototype` | throwaway prototype to answer a design question |
 | `create-pr` | commit, push, open the PR (generic) |
@@ -149,7 +151,7 @@ Start from [`foundation/`](./foundation/) — a **loaded, opinionated baseline**
 
 ## Local overlays — personal conventions without forking a skill
 
-Some conventions are yours rather than a repo's: the tracker you file tickets in, where your notes live, the language you write in, team rules you don't want in the shared repo. Keep the skills symlinked from here and put those rules in `~/.claude/skill-overlays/<skill>.md`. Skills that support it (`develop`, `create-pr`, `api-design`, `deprecation`, `observability`, `security-hardening`, `to-tickets`, `receiving-code-review`, `session-retro`, `retro`) read that file before starting, and it wins where it conflicts with the skill. An overlay is plain markdown, isn't versioned here, and holds only the differences.
+Some conventions are yours rather than a repo's: the tracker you file tickets in, where your notes live, the language you write in, team rules you don't want in the shared repo. Keep the skills symlinked from here and put those rules in `~/.claude/skill-overlays/<skill>.md`. Skills that support it (`develop`, `harden`, `create-pr`, `api-design`, `deprecation`, `observability`, `security-hardening`, `to-tickets`, `receiving-code-review`, `session-retro`, `retro`) read that file before starting, and it wins where it conflicts with the skill. An overlay is plain markdown, isn't versioned here, and holds only the differences.
 
 ## Credit
 

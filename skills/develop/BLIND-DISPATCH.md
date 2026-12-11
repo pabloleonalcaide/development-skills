@@ -5,9 +5,9 @@ independent read, hand it to a fresh agent that **does not know what you think**
 
 | Use | Caller | What the agent gets | What it never gets |
 |---|---|---|---|
-| Hardening reviewers | [REVIEWER.md](REVIEWER.md) | the frozen diff; conventions (Standards) or the `B#` rules (Spec) | the blueprint's Steps and Decisions |
+| Hardening reviewers | [`harden`](../harden/REVIEWER.md) | the frozen diff; conventions (Standards) or the `B#` rules (Spec) | the blueprint's Steps and Decisions |
 | Regression test | [branches/bugfix.md](branches/bugfix.md), [`diagnose`](../diagnose/SKILL.md) phase 5 | the symptom (observed → expected), the seam, `testing.md` | the hypothesis, the fix |
-| Finding verification | [branches/analysis.md](branches/analysis.md) | the artifact (`file:line` range) and a neutral question | the claim |
+| Finding verification | [`analyze`](../analyze/SKILL.md) | the artifact (`file:line` range) and a neutral question | the claim |
 
 ## Rules
 

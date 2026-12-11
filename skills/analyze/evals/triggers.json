@@ -1,0 +1,8 @@
+[
+  {"query": "Analyze how the payments module handles retries and give me a verified report", "should_trigger": true},
+  {"query": "Audit where we trust client-side input across the api package", "should_trigger": true},
+  {"query": "Investigate which services still read the legacy teamPlan field and write it up", "should_trigger": true},
+  {"query": "What does the useTeamSpaces hook return?", "should_trigger": false},
+  {"query": "Checkout is throwing a 500 since this morning, debug it", "should_trigger": false},
+  {"query": "Remove the legacy teamPlan field from subscriptions", "should_trigger": false}
+]

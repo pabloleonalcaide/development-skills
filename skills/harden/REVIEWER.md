@@ -1,19 +1,19 @@
 # Hardening dispatch — reviewer prompts and triage
 
-> For the orchestrator in phase E2. The reviewers themselves are the named agents
+> For `harden` step 2. The reviewers themselves are the named agents
 > `standards-reviewer` and `spec-reviewer` (`agents/` in this repo, linked into `~/.claude/agents/`
 > by `install.sh`); their rules live there. They are dispatched blind — fresh, never a fork, with
-> outcomes and not solutions — per [BLIND-DISPATCH.md](BLIND-DISPATCH.md).
+> outcomes and not solutions — per [BLIND-DISPATCH.md](../develop/BLIND-DISPATCH.md).
 
 ## What goes in each prompt
 
 | Always | *Standards* | *Spec* |
 |---|---|---|
-| absolute repo path, base ref, the exact `git diff <base>...HEAD` command, the changed-file list | the repo's `.ai-context/` conventions; [SMELL-BASELINE.md](SMELL-BASELINE.md) **pasted in**, not linked; the repo's review docs if present (location and lookup: [setup-review-docs](../setup-review-docs/SKILL.md#where-they-live--never-in-the-repo)); the overlay's extra Standards checks | the blueprint's **Behaviour** rules verbatim (with `proved by:`), **Out of scope**, the tracker task; for a bugfix, the symptom (observed → expected) |
+| absolute repo path, base ref, the exact `git diff <base>...HEAD` command, the changed-file list | the repo's `.ai-context/` conventions; [SMELL-BASELINE.md](SMELL-BASELINE.md) **pasted in**, not linked; the repo's review docs if present (location and lookup: [setup-review-docs](../setup-review-docs/SKILL.md#where-they-live--never-in-the-repo)); the overlay's extra Standards checks | the **Behaviour** rules (`B#`) verbatim (with `proved by:`), **Out of scope**, the tracker task; for a bugfix, the symptom (observed → expected) |
 
 ## What never goes in
 
-Everything [BLIND-DISPATCH.md](BLIND-DISPATCH.md) rule 3 excludes, plus the blueprint's Steps
+Everything [BLIND-DISPATCH.md](../develop/BLIND-DISPATCH.md) rule 3 excludes, plus the blueprint's Steps
 and Decisions: they describe the solution, and the reviewer must judge the code, not the intent.
 
 ## Triage (yours, before fixing)
