@@ -1,10 +1,11 @@
-# develop — phases and checkpoints
+# develop — phases A–D
 
 The detail behind the flow summary in [SKILL.md](SKILL.md). **Every rule here is binding**: read
-this file before phase A and keep to it through E. The local overlay
+this file before phase A. Phase E lives in [IMPLEMENTATION.md](IMPLEMENTATION.md) and the hard
+stops in [CHECKPOINTS.md](CHECKPOINTS.md). The local overlay
 (`~/.claude/skill-overlays/develop.md`) wins over this file where they conflict.
 
-## The flow (phases A–E)
+## The flow (phases A–D)
 
 ### A · Discovery — always, depth scales
 
@@ -68,7 +69,7 @@ it. **Fill the [Impacts](BLUEPRINT.md#impacts) table** (yes/no each) so the late
 and skills are predictable; each *yes* on a skill row runs that skill before the blueprint is
 final. If signals warrant (many slices, dependency ordering), suggest
 `/to-tickets` for vertical tracer-bullet slices. This is the **only** mandatory human
-approval; D–E then run autonomously except for the Checkpoints below.
+approval; D–E then run autonomously except for the [Checkpoints](CHECKPOINTS.md).
 
 **Approving the blueprint is the durable authorization for the whole task**: writing tests and
 code, RED→GREEN without pausing, atomic commits, push, and opening the PR with `/create-pr`.
@@ -93,90 +94,3 @@ not closed in B — go back rather than patch it into the plan.
    never land on the main branch.
 4. Keep the blueprint in the scratchpad, linked from the tracker task — never scattered `.md` in
    the repo tree.
-
-### E · Implementation loop
-
-1. **Build** = run the branch's execution core (`branches/<branch>.md`). For feature/bugfix
-   this is the **TDD loop, RED-first — non-skippable**, not "build then test". Every test goes
-   through a seam named in the blueprint; behavior that reaches none is not a license to test
-   internals → Checkpoint 3. **Print the RED summary** (tests, failure reason) and continue to
-   GREEN in the same turn — the RED gate enforces *order*, not approval.
-2. **Hardening — two axes in parallel + mechanical.** Freeze the diff (`git diff <base>...HEAD`)
-   and launch **two fresh reviewers in parallel, in one message** — the named agents
-   `standards-reviewer` and `spec-reviewer` (never a fork). Build each prompt and triage the
-   findings per [REVIEWER.md](REVIEWER.md):
-   - *Standards* — the diff against the repo's `.ai-context/`, [SMELL-BASELINE.md](SMELL-BASELINE.md)
-     **pasted in** (a smell named without its definition finds different things on each run) and
-     the repo's review docs if present (location: [setup-review-docs](../setup-review-docs/SKILL.md#where-they-live--never-in-the-repo)).
-   - *Spec* — the diff against the blueprint's **Behaviour** rules and their `proved by:` tests,
-     the out-of-scope list and the task. It gets **outcomes, not the plan**: no steps, no
-     decisions, no session reasoning. Missing or unproved rules, wrong edge cases, unrequested
-     code and (bugfix) a masked symptom.
-
-   Report under `## Standards` and `## Spec` without re-ranking across axes — kept apart, a clean
-   Standards pass can't hide a Spec failure.
-   - *Mechanical* — run [scripts/guard-bar.sh](scripts/guard-bar.sh) `<base>`: it lists added
-     suppressions (`@ts-ignore`, `eslint-disable`, `biome-ignore`, coverage ignores), skipped or
-     focused tests, loose assertions, stubs, deleted tests/assertions and quality-bar changes in
-     config. Classify every hit: unjustified → fix; justified → keep and say why in the closing.
-     **Tightening the bar is silent; loosening it is loud.** Add any repo-specific cheap checks
-     (e.g. raw literals in tests) per conventions.
-   - *Architecture* — in a repo with `domain/`, `use-cases/`, `infrastructure/` layers, run
-     `/validate-architecture --base <base>` in its non-interactive mode (dependency rules only).
-     CRITICAL and ERROR findings are fixed like any other hardening finding.
-
-   Fix what review finds **before** the gate.
-3. **Verification gate** — **discover** the repo's CI commands (package.json / CI / `.ai-context`),
-   don't hardcode. Run in order, stop at first failure. Ask once if undiscoverable.
-   **Preflight** (only on a fresh worktree or after switching branch): rebuild the workspace's
-   internal dependencies (stale builds from another branch fail the gate falsely), check the
-   container runtime when the gate needs it, and warn if free disk is low. A preflight failure is
-   reported as environment, not as a failure of the change.
-4. **Explain** — build the PR explainer per [PR-EXPLAINER.md](PR-EXPLAINER.md) from the
-   blueprint, the task and the **frozen** final diff (problem, chosen solution and discarded
-   alternatives, before/after screenshots or a diagram when there is something to see, how to
-   verify). A rich page if the harness can publish one, markdown otherwise. Every non-analysis PR
-   gets one; the blueprint authorized it — don't ask.
-5. **Deliver** with `/create-pr` **without asking** — the blueprint authorized it (the branch
-   already exists): short PR (what/why + tracker link) **plus the explainer** (its URL, or its
-   markdown in a `<details>` block), **plus the screenshot / video paths and the Mermaid
-   diagram** (`/create-pr` attaches them to the PR body), full detail in the task.
-6. **Closing — report by exception.** The approved blueprint is already shared context: don't
-   repeat it. Print only:
-   - **PR**: the URL, on one line.
-   - **Explainer**: its URL on one line (with "private — share it with the reviewers" if it is),
-     or "embedded in the PR body". If any attachment could not be uploaded, list its path to
-     attach by hand.
-   - **Deviations**: what changed with respect to the blueprint — unplanned work that got in,
-     decisions taken along the way and why.
-   - **Risks and findings** discovered during implementation (including the out-of-scope work
-     noted at Checkpoint 2, which did not make it into the PR).
-   - **Pending**: what was left out and why (including a data notice parked at Checkpoint 4 and
-     the out-of-scope notes from Checkpoint 2). **Offer to create them as tracker tasks** in one
-     line; create them only on your yes.
-
-   If there is none of that, the closing is **the PR and explainer lines** plus "no deviations
-   from the blueprint". Don't print: a ticket/branch/PR table, a list of changed files, or a
-   verification checklist — the gate already ran, and its detail is mentioned only if **it
-   failed or something was skipped** (that one *is* mandatory to report).
-
-## Checkpoints (hard stops, by trigger — not by phase)
-
-D–E run autonomously **except** when a trigger fires:
-
-1. **Visual impact declared** → confirm in the browser **before** `/create-pr` (green
-   typecheck/lint ≠ correct render). Save before/after screenshots as files outside the repo
-   tree: they go into the PR explainer.
-2. **Out-of-scope work appears** → **stop & ask if it blocks** the main work; otherwise **note it
-   and continue**, report at the end (never fold it into this PR).
-3. **Genuine design gap** → stop & ask. This includes **behavior that reaches no seam named in
-   the blueprint**: a missing seam is a design finding, not permission to test internals.
-4. **Data impact** — the diff changes the shape of persisted data → draft the downstream notice
-   per [DATA-NOTICE.md](../deprecation/DATA-NOTICE.md) (when it applies, what it says, where it
-   goes); you approve the draft before it goes out, or it is parked under **Pending**.
-5. **RED for the wrong reason** (compile/import error, passes on first run) that you can't fix in
-   the test itself → stop & ask.
-6. **Gate fails** and the fix is outside the blueprint's scope → stop & ask.
-
-Nothing else stops the flow: printing the RED, committing, pushing, building the explainer and
-opening the PR are not checkpoints.

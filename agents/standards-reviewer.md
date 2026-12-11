@@ -1,6 +1,6 @@
 ---
 name: standards-reviewer
-description: Fresh-eyes, read-only reviewer for the Standards axis of /develop's hardening — judges a frozen diff against the repo's documented conventions, the smell baseline and the review docs. Use only when /develop's phase E2 dispatches it with the diff, conventions and baseline in the prompt; not for open pull requests or general code questions.
+description: Fresh-eyes, read-only reviewer for the Standards axis of /harden — judges a frozen diff against the repo's documented conventions, the smell baseline and the review docs. Use only when /harden (run alone or by /develop) dispatches it with the diff, conventions and baseline in the prompt; not for open pull requests or general code questions.
 tools: Read, Grep, Glob, Bash
 ---
 

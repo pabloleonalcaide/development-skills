@@ -8,7 +8,7 @@ kind: feature
 
 > **The front-matter is machine-read** (tooling such as a `Stop` hook can log it as the task
 > type). It must be the file's **first three lines**, exactly `---` / `kind: <value>` / `---`, with
-> `<value>` one of `feature | bugfix | refactor | deprecation | analysis` — the **primary** branch
+> `<value>` one of `feature | bugfix | refactor | deprecation` — the **primary** branch
 > confirmed in Step 0. Key and value stay in English and are **never translated or dropped**,
 > whatever language the rest of the blueprint is written in. Section headings below may be
 > translated; this block may not. If the blueprint is renamed at registration, the front-matter
@@ -18,7 +18,7 @@ kind: feature
 What and why, in one short paragraph. Link the tracker task / source.
 
 ## Branch
-feature | bugfix | refactor | deprecation | analysis  — and one line on why.
+feature | bugfix | refactor | deprecation — and one line on why. (An analysis has no blueprint: `/analyze`'s report carries `kind: analysis`.)
 
 ## Behaviour
 What must be true when the work is done, as **observable rules** numbered `B1…Bn` — outcomes a

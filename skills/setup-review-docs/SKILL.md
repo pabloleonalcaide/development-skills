@@ -1,6 +1,6 @@
 ---
 name: setup-review-docs
-description: Create or refresh a repo's local, unversioned review docs — KNOWN_NON_ISSUES (patterns reviewers must not flag), PRE_PR_REVIEW (defect classes to check before a PR) and FOOTGUNS (wrong → what happened → right) — mined from recently merged PRs and their review threads, and kept outside the repo. Use when the user asks to set up or refresh review docs, says reviewers keep raising the same false positives, or the same defect keeps reaching review. Not for reviewing a diff (that is /develop's hardening or receiving-code-review).
+description: Create or refresh a repo's local, unversioned review docs — KNOWN_NON_ISSUES (patterns reviewers must not flag), PRE_PR_REVIEW (defect classes to check before a PR) and FOOTGUNS (wrong → what happened → right) — mined from recently merged PRs and their review threads, and kept outside the repo. Use when the user asks to set up or refresh review docs, says reviewers keep raising the same false positives, or the same defect keeps reaching review. Not for reviewing a diff (that is /harden or receiving-code-review).
 disable-model-invocation: true
 argument-hint: "[number of merged PRs to mine, default 20]"
 ---
@@ -26,7 +26,7 @@ remote has no review docs; say so.
 
 ## When NOT to use
 
-- To review a change — use `/develop` (phase E2) or `receiving-code-review`.
+- To review a change — use `/harden` or `receiving-code-review`.
 - To record a domain term or a durable decision — that is `domain-modeling`.
 - When the repo has no merged PRs with review discussion yet: there is nothing to mine; say so.
 
