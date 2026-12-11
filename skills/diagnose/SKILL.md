@@ -73,7 +73,7 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe — discard or sharpen it.
 
-**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it — proceed with your ranking if the user is AFK.
+**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it — proceed with your ranking if the user is AFK. When invoked from `develop`, print the list and continue: the approved blueprint already authorized the loop; stop only when no hypothesis survives instrumentation.
 
 ## Phase 4 — Instrument
 
@@ -118,7 +118,7 @@ Required before declaring done:
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message — so the next debugger learns
 
-**Then ask: what would have prevented this bug?** If the answer involves architectural change (no good test seam, tangled callers, hidden coupling) hand off to an architecture-improvement skill (e.g. `/improve-codebase-architecture`, if installed) with the specifics — otherwise record it as a finding. Make the recommendation **after** the fix is in, not before — you have more information now than when you started.
+**Then ask: what would have prevented this bug?** If the answer involves architectural change (no good test seam, tangled callers, hidden coupling) record it as a finding with the specifics (under *Risks* when run from `develop`) and offer a follow-up task — don't fold the redesign into the fix. Make the recommendation **after** the fix is in, not before — you have more information now than when you started.
 
 If the bug came from **invalid data** reaching a layer that trusted it, one check at the fix site is not enough — validate at each layer the data crosses so the bug becomes structurally impossible. See [defense-in-depth.md](defense-in-depth.md).
 

@@ -40,7 +40,7 @@ achievement — but only once you've **proven** nothing depends on it.
    3. **Backfill** — migrate existing records (idempotent, resumable, batched); verify counts.
    4. **Switch reads** — read new; keep writing both for a rollback window.
    5. **Contract** — stop writing old, then drop it, after the window and once consumers are at 0.
-   Notify downstream data consumers at step 1 and step 5.
+   Notify downstream data consumers at step 1 and step 5, per [DATA-NOTICE.md](DATA-NOTICE.md).
 5. **Remove zombie code** only with step 1's evidence at zero consumers. Delete the code, its
    tests, config, flags and docs together; mention the evidence in the PR.
 

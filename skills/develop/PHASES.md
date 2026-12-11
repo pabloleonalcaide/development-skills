@@ -109,7 +109,7 @@ not closed in B — go back rather than patch it into the plan.
    findings per [REVIEWER.md](REVIEWER.md):
    - *Standards* — the diff against the repo's `.ai-context/`, [SMELL-BASELINE.md](SMELL-BASELINE.md)
      **pasted in** (a smell named without its definition finds different things on each run) and
-     the personal review docs in `~/.claude/review-docs/<owner>/<repo>/` if present (unversioned, see `setup-review-docs`).
+     the repo's review docs if present (location: [setup-review-docs](../setup-review-docs/SKILL.md#where-they-live--never-in-the-repo)).
    - *Spec* — the diff against the blueprint's **Behaviour** rules and their `proved by:` tests,
      the out-of-scope list and the task. It gets **outcomes, not the plan**: no steps, no
      decisions, no session reasoning. Missing or unproved rules, wrong edge cases, unrequested
@@ -173,13 +173,9 @@ D–E run autonomously **except** when a trigger fires:
    and continue**, report at the end (never fold it into this PR).
 3. **Genuine design gap** → stop & ask. This includes **behavior that reaches no seam named in
    the blueprint**: a missing seam is a design finding, not permission to test internals.
-4. **Data impact** — the diff changes the shape of persisted data (which paths count — schemas,
-   models, migrations — is the repo's `.ai-context/` call; decide from the diff paths, not from
-   memory) → draft a notice for the downstream data consumers the repo documents: collections or
-   tables and fields as they appear in storage, what is added / renamed / retyped / deleted, and
-   **whether existing records are backfilled or left as-is**. You approve the draft before it goes
-   out. If the repo names no consumers or channel, ask once; if there is nowhere to send it yet,
-   park it and list it under **Pending** in the closing.
+4. **Data impact** — the diff changes the shape of persisted data → draft the downstream notice
+   per [DATA-NOTICE.md](../deprecation/DATA-NOTICE.md) (when it applies, what it says, where it
+   goes); you approve the draft before it goes out, or it is parked under **Pending**.
 5. **RED for the wrong reason** (compile/import error, passes on first run) that you can't fix in
    the test itself → stop & ask.
 6. **Gate fails** and the fix is outside the blueprint's scope → stop & ask.
