@@ -102,7 +102,7 @@ A correct seam is one where the test exercises the **real bug pattern** as it oc
 
 If a correct seam exists:
 
-1. Turn the minimised repro into a failing test at that seam. Prefer to have a fresh subagent write it from the symptom and the seam alone — without your hypothesis or fix — so it tests the bug, not your fix.
+1. Turn the minimised repro into a failing test at that seam. Have a fresh subagent write it from the symptom and the seam alone — without your hypothesis or fix — so it tests the bug, not your fix ([blind dispatch](../develop/BLIND-DISPATCH.md)).
 2. Watch it fail.
 3. Apply the fix.
 4. Watch it pass.

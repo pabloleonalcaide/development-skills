@@ -17,13 +17,19 @@ Execution core = **`/deprecation`**: prove the consumers, then remove or migrate
 4. **Remove / migrate** in small atomic commits; the suite stays green after each.
 5. **Data impact** (dual-write, backfill, drop) → Checkpoint 4 notice, stating which
    expand/contract step this is.
-6. **Fill `proved by:`.** "Nothing reads X any more" is proved by the recorded consumer search
-   (`consumer search — <patterns>, 0 hits`); a still-living caller's behaviour is proved by its
-   characterization test from step 3.
+
+## Proved by
+
+"Nothing reads X any more" is proved by the recorded consumer search
+(`consumer search — <patterns>, 0 hits`); a still-living caller's behaviour is proved by its
+characterization test from step 3.
+
+## Exit evidence
+
+- Consumer search recorded; consumers at 0, or this task's expand/contract step declared.
+- The suite is green after the last commit; the PR body cites the consumer search.
 
 ## Notes
 
 - Shared artefacts owned by another process (translations, public contracts, external events)
   are removed through that process, never by a code change — note them under Pending.
-- Then return to phase E: hardening → gate → `/create-pr`. The PR body cites the consumer
-  search evidence.

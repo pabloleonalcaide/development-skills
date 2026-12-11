@@ -39,7 +39,9 @@ before proceeding ("I'll treat this as a *bugfix*, ok?").
 **One primary branch per task.** If work of a different nature appears mid-flight, it is a
 scope signal → see Checkpoints. Don't mix it in (separate branch/PR).
 
-See `branches/<branch>.md` for each execution core. Read it when you enter that branch.
+See `branches/<branch>.md` for each execution core. Read it when you enter that branch. Every
+branch file has the same sections — **Loop · Proved by · Exit evidence · Notes** — and once its
+exit evidence holds, the flow returns to phase E: hardening → gate → explainer → `/create-pr`.
 
 ## The flow (phases A–E)
 
@@ -93,9 +95,7 @@ before the blueprint exists) still needs its own one-line suggestion and your "y
 | `tdd` | E (feature/bugfix) | non-skippable |
 | `diagnose` | E (bugfix) | always for bugs |
 | `deprecation` | E (deprecation) | always for the deprecation branch |
-| `security-hardening` | B–C | when the blueprint declares security impact |
-| `api-design` | B–C | when the blueprint declares API contract impact |
-| `observability` | B–C | when the blueprint declares observability impact |
+| impact skills (`security-hardening`, `api-design`, `observability`) | B–C | when the blueprint's [Impacts](BLUEPRINT.md#impacts) table says *yes* |
 | `create-pr` | E (delivery) | always (non-analysis) |
 
 ## When NOT to use
