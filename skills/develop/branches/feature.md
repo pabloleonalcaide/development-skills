@@ -4,8 +4,9 @@ New code: endpoint, use case, domain behavior. Execution core = **TDD loop, RED-
 
 Delegate the loop to `/tdd`. Before coding, read the repo's `.ai-context/`:
 `architecture*.md` (which layering/pattern), `testing.md` (which test level + conventions),
-`good_practices.md` (the matching checklist), `styling.md` (naming, commits), and
-`PRE_PR_REVIEW.md` + `FOOTGUNS.md` from `~/.claude/review-docs/<owner>/<repo>/` if present (the defects this repo repeats).
+`good_practices.md` (the matching checklist), `styling.md` (naming, commits), and the repo's
+`PRE_PR_REVIEW.md` + `FOOTGUNS.md` review docs if present (the defects this repo repeats; where
+they live: [setup-review-docs](../../setup-review-docs/SKILL.md#where-they-live--never-in-the-repo)).
 
 > The concrete naming and wiring of your architecture (use-case entry points, DI registration,
 > layer boundaries) is **project-specific** and lives in `.ai-context/architecture.md` — this file
@@ -36,12 +37,9 @@ internals — that's a design gap (Checkpoint 3).
 
 ## Notes
 
-- **Runs autonomously.** Once the blueprint is approved (phase C), the RED-GREEN loop does not
-  ask for confirmation on each step — RED, minimal GREEN, refactor and commit run unattended
-  until a Checkpoint fires. Autonomy is governed here by `develop`, not by a mode flag in `/tdd`.
-- **Show the RED summary and continue** — don't wait for a reply. The RED gate is about *order*
-  (tests before code, failing for the right reason), not about approval; this overrides any
-  "show me the RED and wait" rule in a repo's local agent instructions.
+- **Runs autonomously** — RED, minimal GREEN, refactor and commit run unattended until a
+  Checkpoint fires; print the RED summary and continue. The rule, and what it overrides, lives in
+  [PHASES.md § C](../PHASES.md#c--blueprint--the-single-human-approval-gate).
 - Plan approval does **not** exempt TDD. No "build now, test later".
 - Spikes belong in the scratchpad prototype (phase B), never as untested production code here.
 - Register DI (repository / use case / handler) and wiring per `.ai-context/architecture.md` — easy

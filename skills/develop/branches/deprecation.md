@@ -17,6 +17,9 @@ Execution core = **`/deprecation`**: prove the consumers, then remove or migrate
 4. **Remove / migrate** in small atomic commits; the suite stays green after each.
 5. **Data impact** (dual-write, backfill, drop) → Checkpoint 4 notice, stating which
    expand/contract step this is.
+6. **Fill `proved by:`.** "Nothing reads X any more" is proved by the recorded consumer search
+   (`consumer search — <patterns>, 0 hits`); a still-living caller's behaviour is proved by its
+   characterization test from step 3.
 
 ## Notes
 

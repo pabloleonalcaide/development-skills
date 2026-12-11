@@ -11,6 +11,9 @@ Behavior-preserving change. Execution core = **existing tests are the contract.*
 3. **No new behavior, no new tests** for new behavior — if you're adding behavior, it's not a
    refactor anymore (scope signal → Checkpoints, split it out).
 4. Apply architecture/style rules from `.ai-context/` (layer deps, naming, linter/formatter).
+5. **Fill `proved by:`.** Each `B#` is a behaviour that must not change; point it at the
+   existing test that pins it, or at the characterization test added in step 1. A rule no test
+   reaches is either `manual — <why>` or a coverage gap to flag, never left empty.
 
 ## Notes
 
