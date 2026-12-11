@@ -64,11 +64,9 @@ context, **Behaviour** (observable rules `B1…Bn`, each with an empty `proved b
 fills), decisions (hard ones flagged, with their reasoning), numbered steps, file table with the
 whole ripple of any contract change, **seams under test**, compatibility, verification. **Verify
 every symbol, path and import the blueprint quotes against the current code** before presenting
-it. **Declare the impacts here** (yes/no each) so the later checkpoints and skills are
-predictable: **visual, data, security, API contract, observability**. Each *yes* among the
-last three means its skill (`security-hardening`, `api-design`, `observability`) runs before
-the blueprint is final — its decisions go into Decisions and its Verification checklist into
-the hardening's *Standards* input. If signals warrant (many slices, dependency ordering), suggest
+it. **Fill the [Impacts](BLUEPRINT.md#impacts) table** (yes/no each) so the later checkpoints
+and skills are predictable; each *yes* on a skill row runs that skill before the blueprint is
+final. If signals warrant (many slices, dependency ordering), suggest
 `/to-tickets` for vertical tracer-bullet slices. This is the **only** mandatory human
 approval; D–E then run autonomously except for the Checkpoints below.
 

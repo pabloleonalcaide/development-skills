@@ -30,10 +30,18 @@ internals — that's a design gap (Checkpoint 3).
 2. Minimal code to green. No more than the test demands.
 3. Refactor with tests green. Apply architecture rules (layer deps, value objects over
    primitives, ports/adapters, DI registration) per `.ai-context/architecture.md`.
-4. Fill the blueprint's `proved by:` slot for the rule(s) the test covers (`path › test name`).
-5. Repeat per rule. One rule = one test = (ideally) one atomic commit. Before hardening, every
-   `B#` has a test or a `manual — <why>`; a rule left empty is unfinished work, not a reviewer's
-   job to find.
+4. Repeat per rule. One rule = one test = (ideally) one atomic commit.
+
+## Proved by
+
+Fill each rule's `proved by:` with the test that covers it (`path › test name`) as soon as it is
+green, or `manual — <why>` when no automated test can reach it. A rule left empty is unfinished
+work, not a reviewer's job to find.
+
+## Exit evidence
+
+- Every `B#` has a test seen RED for the right reason before its GREEN, or a `manual — <why>`.
+- The suite at the touched levels is green after the last refactor step.
 
 ## Notes
 
@@ -44,4 +52,3 @@ internals — that's a design gap (Checkpoint 3).
 - Spikes belong in the scratchpad prototype (phase B), never as untested production code here.
 - Register DI (repository / use case / handler) and wiring per `.ai-context/architecture.md` — easy
   to forget, breaks at runtime.
-- Then return to phase E: hardening (two axes in parallel) → gate → `/create-pr`.

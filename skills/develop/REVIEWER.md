@@ -2,9 +2,8 @@
 
 > For the orchestrator in phase E2. The reviewers themselves are the named agents
 > `standards-reviewer` and `spec-reviewer` (`agents/` in this repo, linked into `~/.claude/agents/`
-> by `install.sh`); their rules live there. If they are not installed, dispatch a fresh
-> `general-purpose` subagent with the agent file's body pasted at the top of the prompt. **Never a
-> fork**, and never review in the authoring session.
+> by `install.sh`); their rules live there. They are dispatched blind — fresh, never a fork, with
+> outcomes and not solutions — per [BLIND-DISPATCH.md](BLIND-DISPATCH.md).
 
 ## What goes in each prompt
 
@@ -14,11 +13,8 @@
 
 ## What never goes in
 
-The session's reasoning, hypotheses or discarded alternatives; the blueprint's Steps and
-Decisions (they describe the solution — the reviewer must judge the code, not the intent); your
-own view of the diff's quality; earlier review verdicts. Expected results are written as
-**outcomes, not solutions**: "an expired coupon is rejected with `COUPON_EXPIRED`", not "the
-`isExpired` check in `applyCoupon` returns an error".
+Everything [BLIND-DISPATCH.md](BLIND-DISPATCH.md) rule 3 excludes, plus the blueprint's Steps
+and Decisions: they describe the solution, and the reviewer must judge the code, not the intent.
 
 ## Triage (yours, before fixing)
 

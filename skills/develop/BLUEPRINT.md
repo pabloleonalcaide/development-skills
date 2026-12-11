@@ -58,26 +58,19 @@ seam and point to the decision in B that introduced it — ideally there are non
 | Rule (B#) | Seam | New? |
 |-----------|------|------|
 
-## Visual impact
-**yes / no.** If yes → browser confirmation is a hard checkpoint before `/create-pr`.
+## Impacts
+Answer **yes / no** on every row. This table is the single registry of impacts: a *skill* row
+runs that skill before this blueprint is final (its decisions go into Decisions, its
+Verification checklist into the hardening's *Standards* input); a *checkpoint* row arms that
+checkpoint for D–E. A new kind of impact is one more row here, nothing else.
 
-## Data impact
-**yes / no.** Does the change alter the shape of persisted data (added / renamed / retyped /
-deleted fields; backfill or not)? If yes → a notice to the downstream data consumers is a hard
-checkpoint.
-
-## Security impact
-**yes / no.** New or changed trust boundary — authn/authz, payments, external input, webhooks,
-file paths, outbound requests, secrets, new dependencies? If yes → `security-hardening` runs
-before this blueprint is final.
-
-## API contract impact
-**yes / no.** New or changed endpoint, request/response/event shape, error format, or a
-retryable operation? If yes → `api-design` runs before this blueprint is final.
-
-## Observability impact
-**yes / no.** New entry point (endpoint, cron, job, consumer) or third-party integration? If
-yes → `observability` runs before this blueprint is final.
+| Impact | Yes when the change… | If yes | Declared |
+|---|---|---|---|
+| Visual | changes what is rendered (components, pages, styles, tokens) | checkpoint 1 — browser confirmation before `/create-pr` | yes / no |
+| Data | alters the shape of persisted data (added / renamed / retyped / deleted fields) | checkpoint 4 — downstream data notice | yes / no |
+| Security | adds or changes a trust boundary: authn/authz, payments, external input, webhooks, file paths, outbound requests, secrets, new dependencies | skill `security-hardening` | yes / no |
+| API contract | adds or changes an endpoint, request/response/event shape, error format, or a retryable operation | skill `api-design` | yes / no |
+| Observability | adds an entry point (endpoint, cron, job, consumer) or a third-party integration | skill `observability` | yes / no |
 
 ## Verification
 The repo's CI commands to run, in order (discovered, not assumed). Test levels touched.
