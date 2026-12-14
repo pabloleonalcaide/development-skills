@@ -58,7 +58,8 @@ phase E.** What must never be lost:
   quoted symbol verified, the [Impacts](BLUEPRINT.md#impacts) table filled.
   **Approval is the durable authorization** for tests, code, commits, push and the PR.
 - **D · Registration** — after approval only: adopt or create the task, create the branch by
-  hand, keep the blueprint out of the repo tree.
+  hand, keep the blueprint out of the repo tree. Where the branch goes (main checkout or a
+  worktree) follows the user's branching rule; when it says to ask, ask before EnterWorktree.
 - **E · Implementation** — the branch's core (RED-first TDD for feature/bugfix, printed and
   continued), `/harden` with the Behaviour rules (never the Steps), the discovered CI gate, the
   PR explainer, `/create-pr` without asking, and a closing by exception.
