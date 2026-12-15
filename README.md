@@ -88,6 +88,7 @@ Every finding is triaged as **Real**, **Already handled**, **Speculative** or **
 | `deprecation` | consumer search, expand/contract, safe removal (deprecation branch core) |
 | `validate-architecture` | hexagonal layer-dependency and bounded-context checks; `harden` runs its dependency rules in hexagonal repos |
 | `receiving-code-review` | verify review feedback before implementing it; push back with evidence |
+| `review-pr` | review a teammate's PR: claims ledger against description and ticket, test gaps, `/code-review` bugs, draft comments posted only on approval |
 | `prototype` | throwaway prototype to answer a design question |
 | `create-pr` | commit, push, open the PR (generic) |
 | `setup` | scaffold a repo's tracker / labels / domain-doc config |
@@ -151,7 +152,7 @@ Start from [`foundation/`](./foundation/) — a **loaded, opinionated baseline**
 
 ## Local overlays — personal conventions without forking a skill
 
-Some conventions are yours rather than a repo's: the tracker you file tickets in, where your notes live, the language you write in, team rules you don't want in the shared repo. Keep the skills symlinked from here and put those rules in `~/.claude/skill-overlays/<skill>.md`. Skills that support it (`develop`, `harden`, `create-pr`, `api-design`, `deprecation`, `observability`, `security-hardening`, `to-tickets`, `receiving-code-review`, `session-retro`, `retro`) read that file before starting, and it wins where it conflicts with the skill. An overlay is plain markdown, isn't versioned here, and holds only the differences.
+Some conventions are yours rather than a repo's: the tracker you file tickets in, where your notes live, the language you write in, team rules you don't want in the shared repo. Keep the skills symlinked from here and put those rules in `~/.claude/skill-overlays/<skill>.md`. Skills that support it (`develop`, `harden`, `create-pr`, `api-design`, `deprecation`, `observability`, `security-hardening`, `to-tickets`, `receiving-code-review`, `review-pr`, `session-retro`, `retro`) read that file before starting, and it wins where it conflicts with the skill. An overlay is plain markdown, isn't versioned here, and holds only the differences.
 
 ## Credit
 
