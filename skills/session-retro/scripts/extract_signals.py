@@ -3,6 +3,8 @@
 
 Reads ~/.claude/projects/*/*.jsonl, keeps only entries inside the time window
 that hint at workflow friction and prints a size-capped markdown digest.
+A forked session's file repeats its parent's history under the parent's
+sessionId; those entries are skipped so they count only in the parent.
 
 Usage: python3 -I extract_signals.py [--days 7] [--max-chars 120000]
                                      [--exclude SUBSTR ...]
@@ -105,7 +107,9 @@ def parse_session(path, cutoff_iso):
         "times": [], "prompts": [], "corrections": [], "rejections": [], "interrupts": 0,
         "compactions": 0, "tool_calls": collections.Counter(), "tool_errors": [],
         "skills": collections.Counter(), "commands": collections.Counter(), "self": False,
+        "copied_from": collections.Counter(),
     }
+    own_id = os.path.basename(path)[: -len(".jsonl")]
     tool_names = {}
     last_assistant = ""
     for line in open(path, errors="ignore"):
@@ -118,6 +122,10 @@ def parse_session(path, cutoff_iso):
             for b in e.get("message", {}).get("content") or []:
                 if isinstance(b, dict) and b.get("type") == "tool_use":
                     tool_names[b.get("id")] = b.get("name")
+        sid = e.get("sessionId")
+        if sid and sid != own_id:  # history copied from the session this one was forked from
+            s["copied_from"][sid] += 1
+            continue
         if t in ("custom-title", "ai-title"):
             s["title"] = e.get("customTitle") or e.get("aiTitle") or e.get("title") or s["title"]
         if ts and ts < cutoff_iso:
@@ -292,6 +300,9 @@ def main():
             continue
         s = parse_session(path, cutoff_iso)
         if not s["prompts"]:
+            if s["copied_from"]:
+                parent = s["copied_from"].most_common(1)[0][0]
+                excluded.append(f"{s['id']} (fork of {parent[:8]})")
             continue
         if s["self"] or any(x in path or x in (s["cwd"] or "") for x in args.exclude):
             excluded.append(s["id"])
