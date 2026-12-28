@@ -116,7 +116,7 @@ Or copy `skills/*` into your Claude Code skills directory. Then run `/setup` onc
 
 `install.sh` links the hooks into `~/.claude/hooks/` but never enables them. Enable one by adding it to `~/.claude/settings.json`.
 
-- **`git-guardrails.pl`** (`PreToolUse` on `Bash`) denies `git add -A`/`--all`, force pushes (`--force`, `-f`, `+ref`; `--force-with-lease` is allowed), skipping hooks (`--no-verify`, `commit -n`) and turning signing off. Heredocs, quoted strings and comments are ignored, so a commit message that mentions a flag is not blocked. The denial tells the agent what to do instead, or to ask you to run it with `!`. It catches slips, not someone set on getting round it. Tests: `bash hooks/test-git-guardrails.sh`.
+- **`git-guardrails.pl`** (`PreToolUse` on `Bash`) denies `git add -A`/`--all`, force pushes (`--force`, `-f`, `+ref`; `--force-with-lease` is allowed), skipping hooks (`--no-verify`, `commit -n`), turning signing off, and what discards uncommitted work (`reset --hard`, `checkout .`, `restore .`, `clean -f`, `stash drop`/`clear`; naming the files is allowed). It asks before `gh pr merge`. Heredocs, quoted strings and comments are ignored, so a commit message that mentions a flag is not blocked. The denial tells the agent what to do instead, or to ask you to run it with `!`. It catches slips, not someone set on getting round it. Tests: `bash hooks/test-git-guardrails.sh`.
 
 ```json
 {
