@@ -61,16 +61,18 @@ phase E.** What must never be lost:
   hand, keep the blueprint out of the repo tree. Where the branch goes (main checkout or a
   worktree) follows the user's branching rule; when it says to ask, ask before EnterWorktree.
 - **E · Implementation** — the branch's core (RED-first TDD for feature/bugfix, printed and
-  continued), `/harden` with the Behaviour rules (never the Steps), the discovered CI gate, the
-  PR explainer, `/create-pr` without asking, and a closing by exception.
+  continued; a fresh `test-author` writes the tests of `blind` rules), `/harden` with the
+  Behaviour rules (never the Steps), the discovered CI gate, the PR explainer, `/create-pr`
+  without asking, and a closing by exception.
 
 ## Checkpoints (hard stops, by trigger — not by phase)
 
 D–E run autonomously **except** when one fires (detail in [CHECKPOINTS.md](CHECKPOINTS.md)):
 1. visual impact → confirm in the browser before `/create-pr`; 2. out-of-scope work → stop if it
 blocks, else note and continue; 3. genuine design gap, incl. behaviour that reaches no named
-seam; 4. data impact → draft the downstream notice for your approval; 5. RED for the wrong
-reason you can't fix in the test; 6. gate fails and the fix is outside the blueprint.
+seam or a rule that reads two ways; 4. data impact → draft the downstream notice for your
+approval; 5. RED for the wrong reason you can't fix in the test; 6. gate fails and the fix is
+outside the blueprint.
 Nothing else stops the flow.
 
 ## Delegation

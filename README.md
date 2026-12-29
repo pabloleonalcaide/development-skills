@@ -17,7 +17,7 @@ flowchart TD
     A --> B["B · Alignment<br/>/grilling (+ /domain-modeling if it touches the domain)"]
     B --> C{"C · Blueprint<br/>⏸ the single human approval gate<br/>behaviour rules B1…Bn · seams under test · impacts"}
     C -->|approved| D["D · Registration<br/>tracker task + branch by hand"]
-    D --> E1["E.1 · Build — the branch's core<br/>feature: tdd, RED first · bugfix: diagnose → regression test<br/>refactor: existing tests · deprecation: consumers at 0 / expand-contract"]
+    D --> E1["E.1 · Build — the branch's core<br/>feature: tdd, RED first (risky rules: blind test-author) · bugfix: diagnose → regression test<br/>refactor: existing tests · deprecation: consumers at 0 / expand-contract"]
     E1 --> E2["E.2 · /harden a frozen diff<br/>standards-reviewer ∥ spec-reviewer · guard-bar.sh · validate-architecture"]
     E2 --> E3["E.3 · CI gate, discovered from the repo"]
     E3 --> E4["E.4 · PR explainer"]
@@ -42,7 +42,7 @@ You confirm the branch and the alignment grilling in one line each, then **appro
 
 1. Visual impact declared: you confirm the render in the browser before the PR.
 2. Out-of-scope work appears: it stops if it blocks; otherwise it is noted and reported at the end, never folded into the PR.
-3. A genuine design gap, including behaviour that no seam in the blueprint can reach.
+3. A genuine design gap, including behaviour that no seam in the blueprint can reach and rules that read two ways.
 4. Data impact: a notice for the downstream data consumers is drafted for your approval.
 5. A test goes RED for the wrong reason and the test itself can't be fixed.
 6. The CI gate fails and the fix is outside the blueprint.
@@ -54,6 +54,8 @@ The closing reports by exception: the PR, the explainer, and only deviations, ri
 Besides steps and files, the blueprint lists **behaviour rules** `B1…Bn`: observable outcomes, each with a `proved by:` slot that Build fills with the test that proves it (or marks as manual, with a reason). Every symbol, path and import the blueprint quotes is checked against the current code before you see it, and a contract change lists its whole ripple.
 
 **Impacts drive the specialist skills.** The blueprint's Impacts table is the single registry of impacts (yes/no each; a new kind of impact is one more row): visual and data arm checkpoints; security, API contract and observability each run their skill (`security-hardening`, `api-design`, `observability`) before the blueprint is final, and its verification checklist feeds the *Standards* reviewer.
+
+**Risky rules get an independent test.** The session that plans a feature also writes its tests, so a misread rule can end up in both the test and the code. Rules that touch security or data, or that are easy to misread, are marked `blind` in the blueprint: the `test-author` agent writes their tests from the rule and the public seam, without seeing the plan. A bugfix's regression test always works this way. In every branch, a test's expectations are frozen once it has been seen RED.
 
 ### Hardening
 

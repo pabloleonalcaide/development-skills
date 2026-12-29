@@ -10,7 +10,9 @@ the blueprint's [Impacts](BLUEPRINT.md#impacts) table (1, 4) or by what happens 
 2. **Out-of-scope work appears** → **stop & ask if it blocks** the main work; otherwise **note it
    and continue**, report at the end (never fold it into this PR).
 3. **Genuine design gap** → stop & ask. This includes **behavior that reaches no seam named in
-   the blueprint**: a missing seam is a design finding, not permission to test internals.
+   the blueprint**: a missing seam is a design finding, not permission to test internals. It also
+   includes a **rule that reads two ways**: the `test-author` reports it as ambiguous, or you and
+   the author still disagree on the test after one round.
 4. **Data impact** — the diff changes the shape of persisted data → draft the downstream notice
    per [DATA-NOTICE.md](../deprecation/DATA-NOTICE.md) (when it applies, what it says, where it
    goes); you approve the draft before it goes out, or it is parked under **Pending**.

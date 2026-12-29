@@ -55,8 +55,15 @@ The public interfaces through which each behavior is observed (endpoint, use cas
 page…). Prefer existing seams and the highest level that reaches the behavior. Mark any **new**
 seam and point to the decision in B that introduced it — ideally there are none.
 
-| Rule (B#) | Seam | New? |
-|-----------|------|------|
+| Rule (B#) | Seam | New? | Test author |
+|-----------|------|------|-------------|
+
+**Test author** (feature, and a bugfix's rules beyond B1) is `session` by default. Mark a rule
+`blind` — a fresh `test-author` agent writes its test — when a *yes* on **Security** or **Data**
+in [Impacts](#impacts) affects that rule, or when it is easy to read in two ways even after
+rewording it. Decide rule by rule, not for the whole task, and give the seam's exact public
+signature for each `blind` one: it is all the author sees of the solution. B1 of a bugfix is
+always `blind`; a refactor or a deprecation leaves the column as `—`.
 
 ## Impacts
 Answer **yes / no** on every row. This table is the single registry of impacts: a *skill* row

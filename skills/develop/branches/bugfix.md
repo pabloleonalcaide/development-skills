@@ -8,7 +8,7 @@ Something is broken / regressed. Execution core = `/diagnose` + **regression tes
 2. **Root-cause before any guard.** Open the file where the effect actually lives. Defensive
    guards without a root cause are wasted commits. Don't blame a refactor
    without opening the code that produces the effect.
-3. **Write the regression test RED — blind to the fix.** Dispatch it per
+3. **Write the regression test RED — blind to the fix.** Dispatch `test-author` per
    [BLIND-DISPATCH.md](../BLIND-DISPATCH.md): the **symptom** (observed vs expected — the
    blueprint's B1), the **seam** named in the blueprint and the repo's `testing.md`. Then you check
    it: right level (unit / integration / e2e per `testing.md`), the highest seam that reaches
@@ -19,7 +19,8 @@ Something is broken / regressed. Execution core = `/diagnose` + **regression tes
 ## Proved by
 
 B1 (observed → expected) is proved by the regression test (`path › test name`). Any other `B#`
-follows the feature rule: one test through a named seam, or `manual — <why>`.
+follows the feature rule: one test through a named seam, or `manual — <why>`, written by the test
+author the blueprint names ([blind rules](feature.md#blind-rules)).
 
 ## Exit evidence
 
