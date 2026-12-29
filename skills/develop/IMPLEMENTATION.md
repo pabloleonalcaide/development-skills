@@ -11,6 +11,11 @@ and stops only at a [checkpoint](CHECKPOINTS.md). The local overlay
    none is not a license to test internals → Checkpoint 3. **Print the RED summary** (tests,
    failure reason) and continue to GREEN in the same turn — the RED gate enforces *order*, not
    approval.
+   **Expectations are frozen (every branch).** Once a test has been seen RED for the right
+   reason — or green, when it pins existing behaviour — never change what it expects to make the
+   code pass. If the expectation itself is wrong, correct it citing the `B#` it contradicts, see
+   it RED again when it covers new behaviour, and report it under Deviations. Fixing a fixture,
+   an import or the setup is not changing an expectation.
 2. **Harden** — run `/harden <base>` with the blueprint's **Behaviour** rules (with `proved by:`),
    **Out of scope** and the tracker task for the Spec axis — never its Steps or Decisions — and,
    for the Standards axis, the Verification checklists of the impact skills that ran in C plus the

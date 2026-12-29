@@ -120,7 +120,7 @@ before the blueprint exists) still needs its own one-line suggestion and your "y
 ## Red Flags
 
 - A commit exists before the blueprint was approved, or on the main branch.
-- A test reaches no seam named in the blueprint.
+- A test reaches no seam named in the blueprint, or its expectation changed just to reach GREEN.
 - A `B#` reaches hardening with an empty `proved by:`, or the blueprint quotes a symbol that
   doesn't exist.
 - The closing repeats the blueprint, lists files, or hides a skipped/failed gate.
