@@ -133,6 +133,7 @@ After all tests pass, look for [refactor candidates](refactoring.md):
 - A test fails for the wrong reason (import/compile error, missing fixture) and you move on to GREEN.
 - A test reaches into private methods, internal state or the database instead of the public interface.
 - Several tests were written before any implementation.
+- An expectation was changed to reach GREEN. Change it only when it contradicts the agreed behavior, and see it RED again.
 - An internal rename makes tests fail while behavior is unchanged.
 
 ## Verification
