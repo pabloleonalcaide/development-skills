@@ -36,6 +36,7 @@ CORRECTION_RE = re.compile(
 INTERRUPT = "[Request interrupted by user"
 CMD_RE = re.compile(r"<command-name>/?([^<]+)</command-name>")
 ARGS_RE = re.compile(r"<command-args>([^<]*)</command-args>", re.S)
+REMINDER_RE = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 GAP_ACTIVE = 30 * 60  # gaps longer than this don't count as active time
 
 
@@ -75,6 +76,7 @@ def human_text(entry):
         text = " ".join(b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text")
     else:
         return None
+    text = REMINDER_RE.sub("", text)
     if not text.strip() or text.lstrip().startswith(("<local-command", "<system-reminder", "Caveat:")):
         return None
     return text
